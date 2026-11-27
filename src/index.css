@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --surface-bg: #faf9f6;
+  --surface-chrome: #f4f3ef;
+  --surface-card: #ffffff;
+  --surface-elevated: #efeee9;
+  --line-structure: #e3e2dc;
+  --line-strong: #d0cfc7;
+  --line-grid: rgba(24, 24, 27, 0.042);
+  --corner-color: #27272a;
+  --text-primary: #18181b;
+  --text-secondary: #4a4a52;
+  --text-muted: #71717a;
+  --link-color: #4f46e5;
+  --link-hover: #3730a3;
+  --hatch-line: rgba(24, 24, 27, 0.048);
+  --highlight-yellow: #fef08a;
+  --highlight-yellow-text: #18181b;
+  --code-pill-bg: #efeee9;
+  --code-pill-border: #dfddd5;
+  --cta-bg: #18181b;
+  --cta-text: #ffffff;
+  --announcement-bg: #09090b;
+  --announcement-text: #fafafa;
+}
+
+.dark {
+  --surface-bg: #0c0c0f;
+  --surface-chrome: #131317;
+  --surface-card: #18181d;
+  --surface-elevated: #222229;
+  --line-structure: #27272f;
+  --line-strong: #3a3a45;
+  --line-grid: rgba(255, 255, 255, 0.032);
+  --corner-color: #d4d4d8;
+  --text-primary: #f4f4f5;
+  --text-secondary: #b4b4be;
+  --text-muted: #7c7c88;
+  --link-color: #818cf8;
+  --link-hover: #a5b4fc;
+  --hatch-line: rgba(255, 255, 255, 0.055);
+  --highlight-yellow: rgba(250, 204, 21, 0.28);
+  --highlight-yellow-text: #fef08a;
+  --code-pill-bg: #222229;
+  --code-pill-border: #33333d;
+  --cta-bg: #f4f4f5;
+  --cta-text: #18181b;
+  --announcement-bg: #000000;
+  --announcement-text: #fafafa;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Center subtle vertical structural grid lines matching Langfuse Docs */
+.docs-grid-bg {
+  background-color: var(--surface-bg);
+  background-image: linear-gradient(to right, var(--line-grid) 1px, transparent 1px);
+  background-size: 20% 100%;
+  background-position: 10% 0;
+}
+
+/* Signature 45-degree diagonal pinstripe hatch */
+.bg-hatched {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    var(--hatch-line) 4px,
+    var(--hatch-line) 5px
+  );
+}
+
+/* Inline code badges */
+.inline-code {
+  background-color: var(--code-pill-bg);
+  border: 1px solid var(--code-pill-border);
+  border-radius: 4px;
+  padding: 0.08rem 0.35rem;
+  font-size: 0.84em;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  color: var(--text-primary);
+}
+
+/* Doc hyperlink style */
+.doc-link {
+  color: var(--link-color);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link-color) 35%, transparent);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.doc-link:hover {
+  color: var(--link-hover);
+  text-decoration-color: var(--link-hover);
+}
+
+/* Highlighter yellow pen mark */
+.marker-yellow {
+  background: linear-gradient(104deg, transparent 0.9%, var(--highlight-yellow) 2.4%, var(--highlight-yellow) 97%, transparent 99%);
+  color: var(--highlight-yellow-text);
+  padding: 0.08em 0.35em;
+  border-radius: 3px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 9999px;
+}
