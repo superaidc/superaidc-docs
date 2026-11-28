@@ -126,6 +126,7 @@ export const CopyPageButton: React.FC<CopyPageButtonProps> = ({
   const timerRef = useRef<number | null>(null);
   const requestRef = useRef(0);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   // The primary Copy-page button receives focus after a dropdown action, because
   // the focused menu item unmounts and would otherwise leave focus on <body>.
   const copyButtonRef = useRef<HTMLButtonElement>(null);
@@ -141,6 +142,28 @@ export const CopyPageButton: React.FC<CopyPageButtonProps> = ({
     },
     [],
   );
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [open]);
+
+  const copyLabel =
+    copyState === 'copied'
+      ? lang === 'zh'
+        ? '已复制'
+        : 'Copied'
+      : copyState === 'error'
+        ? lang === 'zh'
+          ? '复制失败'
+          : 'Copy failed'
+        : lang === 'zh'
+          ? '复制页面'
+          : 'Copy page';
 
   const handleCopy = async () => {
     const requestId = ++requestRef.current;
@@ -160,7 +183,13 @@ export const CopyPageButton: React.FC<CopyPageButtonProps> = ({
 
   return (
     <div
+      ref={rootRef}
       className="relative inline-flex items-center"
+      onBlur={(e) => {
+        if (open && e.relatedTarget instanceof Node && !e.currentTarget.contains(e.relatedTarget)) {
+          setOpen(false);
+        }
+      }}
       onKeyDown={(e) => {
         if (e.key === 'Escape' && open) {
           e.stopPropagation();
@@ -178,25 +207,13 @@ export const CopyPageButton: React.FC<CopyPageButtonProps> = ({
           className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] secondary-control"
         >
           {copyState === 'copied' ? (
-            <Check className="h-3.5 w-3.5 text-[var(--status-success)]" />
+            <Check className="h-3.5 w-3.5 text-[var(--status-success-text)]" />
           ) : copyState === 'error' ? (
             <AlertCircle className="h-3.5 w-3.5 text-[var(--status-danger)]" />
           ) : (
             <Copy className="h-3.5 w-3.5" />
           )}
-          <span role="status">
-            {copyState === 'copied'
-              ? lang === 'zh'
-                ? '已复制'
-                : 'Copied'
-              : copyState === 'error'
-                ? lang === 'zh'
-                  ? '复制失败'
-                  : 'Copy failed'
-                : lang === 'zh'
-                  ? '复制页面'
-                  : 'Copy page'}
-          </span>
+          <span>{copyLabel}</span>
         </button>
         <button
           ref={triggerRef}
@@ -209,6 +226,9 @@ export const CopyPageButton: React.FC<CopyPageButtonProps> = ({
           <ChevronDown className="h-3.5 w-3.5" />
         </button>
       </div>
+      <span role="status" className="sr-only">
+        {copyLabel}
+      </span>
       {/* Not a full ARIA menu pattern (no roving focus / arrow keys), so no menu
           roles are advertised; it behaves as an expanded toggle with buttons. */}
       {open && (

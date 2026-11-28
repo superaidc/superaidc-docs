@@ -132,6 +132,19 @@ export const AccordionSpecViewer: React.FC<AccordionSpecViewerProps> = ({
     setActiveTabId(tabId);
   };
 
+  const copyLabel =
+    copyState === 'copied'
+      ? lang === 'zh'
+        ? '已复制'
+        : 'Copied'
+      : copyState === 'error'
+        ? lang === 'zh'
+          ? '复制失败'
+          : 'Copy failed'
+        : lang === 'zh'
+          ? '复制文本'
+          : 'Copy Text';
+
   return (
     <CornerBox className="my-5 bg-[var(--surface-card)]">
       <button
@@ -188,28 +201,17 @@ export const AccordionSpecViewer: React.FC<AccordionSpecViewerProps> = ({
                 className="absolute top-2.5 right-2.5 z-10 inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-control)] border border-[var(--line-structure)] bg-[var(--surface-card)] px-2 py-1 text-[11px] text-[var(--text-secondary)] shadow-[var(--shadow-interactive)] transition-colors duration-[var(--motion-fast)] secondary-control"
               >
                 {copyState === 'copied' ? (
-                  <Check className="h-3 w-3 text-[var(--status-success)]" />
+                  <Check className="h-3 w-3 text-[var(--status-success-text)]" />
                 ) : copyState === 'error' ? (
                   <AlertCircle className="h-3 w-3 text-[var(--status-danger)]" />
                 ) : (
                   <Copy className="h-3 w-3" />
                 )}
-                {/* Persistent live region (mounted in every state, like CopyPageButton)
-                    so assistive tech announces the text change once the clipboard resolves. */}
-                <span role="status">
-                  {copyState === 'copied'
-                    ? lang === 'zh'
-                      ? '已复制'
-                      : 'Copied'
-                    : copyState === 'error'
-                      ? lang === 'zh'
-                        ? '复制失败'
-                        : 'Copy failed'
-                      : lang === 'zh'
-                        ? '复制文本'
-                        : 'Copy Text'}
-                </span>
+                <span>{copyLabel}</span>
               </button>
+              <span role="status" className="sr-only">
+                {copyLabel}
+              </span>
               <pre className="max-h-72 overflow-auto p-4 pr-24 text-xs leading-relaxed text-[var(--text-primary)]">
                 <code>{activeTab?.code}</code>
               </pre>

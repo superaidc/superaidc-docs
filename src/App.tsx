@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AskModal,
   FloatingAskBar,
@@ -22,12 +22,13 @@ export const App: React.FC = () => {
     return saved === 'dark' ? 'dark' : 'light';
   });
   const [activePage, setActivePage] = useState<PageId>('overview');
-  const [activeAnchor, setActiveAnchor] = useState<string | undefined>(undefined);
   const [activeTocId, setActiveTocId] = useState<string>('hero');
   const [searchOpen, setSearchOpen] = useState(false);
   const [askOpen, setAskOpen] = useState(false);
   const [askInitialQ, setAskInitialQ] = useState<string | undefined>(undefined);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const previousPageRef = useRef<PageId | null>(null);
+  const navigationTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     localStorage.setItem('superaidc-lang', lang);
@@ -43,10 +44,15 @@ export const App: React.FC = () => {
   // rules govern the actual scroll (html: smooth; reduced motion: auto). An
   // explicit 'smooth' would override the reduced-motion preference.
   const navigatePage = useCallback((page: PageId, anchor?: string) => {
+    if (navigationTimerRef.current !== null) {
+      window.clearTimeout(navigationTimerRef.current);
+      navigationTimerRef.current = null;
+    }
     setActivePage(page);
-    setActiveAnchor(anchor);
     if (anchor) {
-      setTimeout(() => {
+      setActiveTocId(anchor);
+      navigationTimerRef.current = window.setTimeout(() => {
+        navigationTimerRef.current = null;
         const el = document.getElementById(anchor);
         if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
       }, 60);
@@ -56,28 +62,65 @@ export const App: React.FC = () => {
     }
   }, []);
 
+  useEffect(
+    () => () => {
+      if (navigationTimerRef.current !== null) {
+        window.clearTimeout(navigationTimerRef.current);
+      }
+    },
+    [],
+  );
+
   // Scroll-spy for Right TOC: at most one layout read per animation frame
   useEffect(() => {
     let frame = 0;
+    const sectionOffset =
+      Number.parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue(
+          '--section-scroll-offset',
+        ),
+      ) || 136;
+    const activationOffset = sectionOffset + 29;
     const update = () => {
       frame = 0;
       const tocItems = PAGE_TOC[activePage];
       let current = tocItems[0]?.id ?? 'hero';
       for (const item of tocItems) {
         const element = document.getElementById(item.id);
-        if (element && element.getBoundingClientRect().top <= 165) current = item.id;
+        if (element && element.getBoundingClientRect().top <= activationOffset) {
+          current = item.id;
+        }
       }
       setActiveTocId(current);
     };
-    const onScroll = () => {
+    const scheduleUpdate = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    const main = document.querySelector('main');
+    if (main) resizeObserver.observe(main);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
     update();
     return () => {
-      window.removeEventListener('scroll', onScroll);
+      resizeObserver.disconnect();
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
       if (frame) cancelAnimationFrame(frame);
     };
+  }, [activePage]);
+
+  useEffect(() => {
+    const isFirstPage = previousPageRef.current === null;
+    previousPageRef.current = activePage;
+    if (isFirstPage) return;
+    const timer = window.setTimeout(() => {
+      const heading = document.querySelector<HTMLElement>('main h1');
+      if (!heading) return;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [activePage]);
 
   // Global keyboard shortcuts matching Langfuse Docs (⌘K, L, A, Q, G). Escape is
@@ -104,6 +147,7 @@ export const App: React.FC = () => {
           target.tagName === 'TEXTAREA' ||
           target.isContentEditable);
       if (inInput || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (searchOpen || askOpen || mobileNavOpen) return;
 
       const key = e.key.toLowerCase();
       if (key === 'l') {
@@ -122,7 +166,7 @@ export const App: React.FC = () => {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [navigatePage, searchOpen]);
+  }, [navigatePage, searchOpen, askOpen, mobileNavOpen]);
 
   const handleCopyMarkdown = (): Promise<boolean> =>
     copyText(buildPageMarkdown(activePage, lang));
@@ -136,6 +180,7 @@ export const App: React.FC = () => {
         onSelectPage={navigatePage}
         onOpenSearch={() => setSearchOpen(true)}
         onOpenMobileNav={() => setMobileNavOpen(true)}
+        mobileNavOpen={mobileNavOpen}
       />
 
       <div className="mx-auto flex max-w-[1520px]">
@@ -144,7 +189,7 @@ export const App: React.FC = () => {
           theme={theme}
           onToggleTheme={setTheme}
           activePage={activePage}
-          activeAnchor={activeAnchor}
+          activeTocId={activeTocId}
           onSelectPage={navigatePage}
           mobileOpen={mobileNavOpen}
           onCloseMobile={() => setMobileNavOpen(false)}
@@ -169,6 +214,10 @@ export const App: React.FC = () => {
           toc={PAGE_TOC[activePage]}
           activeTocId={activeTocId}
           onJumpSection={(id) => {
+            if (navigationTimerRef.current !== null) {
+              window.clearTimeout(navigationTimerRef.current);
+              navigationTimerRef.current = null;
+            }
             const el = document.getElementById(id);
             if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
           }}

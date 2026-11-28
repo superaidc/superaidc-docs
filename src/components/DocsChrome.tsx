@@ -44,6 +44,7 @@ interface HeaderChromeProps {
   onSelectPage: (page: PageId, anchor?: string) => void;
   onOpenSearch: () => void;
   onOpenMobileNav: () => void;
+  mobileNavOpen: boolean;
 }
 
 export const HeaderChrome: React.FC<HeaderChromeProps> = ({
@@ -53,6 +54,7 @@ export const HeaderChrome: React.FC<HeaderChromeProps> = ({
   onSelectPage,
   onOpenSearch,
   onOpenMobileNav,
+  mobileNavOpen,
 }) => {
   const isZh = lang === 'zh';
   const capabilityBadge = CAPABILITY_LABELS.map((tab) => tab.label[lang]).join(' · ');
@@ -79,6 +81,7 @@ export const HeaderChrome: React.FC<HeaderChromeProps> = ({
               onClick={onOpenMobileNav}
               aria-label={isZh ? '打开导航菜单' : 'Open navigation menu'}
               aria-haspopup="dialog"
+              aria-expanded={mobileNavOpen}
               className={`inline-flex min-w-8 cursor-pointer items-center justify-center border border-[var(--line-structure)] bg-[var(--surface-card)] p-1.5 text-[var(--text-secondary)] lg:hidden ${CONTROL_BASE} secondary-control`}
             >
               <Menu className="h-4 w-4" />
@@ -230,7 +233,7 @@ interface LeftSidebarProps {
   theme: 'light' | 'dark';
   onToggleTheme: (next: 'light' | 'dark') => void;
   activePage: PageId;
-  activeAnchor?: string;
+  activeTocId: string;
   onSelectPage: (page: PageId, anchor?: string) => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
@@ -241,7 +244,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   theme,
   onToggleTheme,
   activePage,
-  activeAnchor,
+  activeTocId,
   onSelectPage,
   mobileOpen,
   onCloseMobile,
@@ -249,9 +252,25 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   const [collapsed, setCollapsed] = useState<Record<number, boolean>>({});
   const drawerRef = useRef<HTMLDivElement>(null);
   const isZh = lang === 'zh';
+  const pageHasActiveAnchor = SIDEBAR_GROUPS.some((group) =>
+    group.items.some(
+      (item) => item.id === activePage && item.anchor === activeTocId,
+    ),
+  );
 
   // Mobile drawer shares the dialog focus boundary, Escape handling, and scroll lock.
   useFocusTrap(mobileOpen, drawerRef, onCloseMobile);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) onCloseMobile();
+    };
+    if (desktop.matches) onCloseMobile();
+    else desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, [mobileOpen, onCloseMobile]);
 
   const navContent = (
     <div className="flex h-full flex-col justify-between bg-[var(--surface-chrome)] px-3 py-4">
@@ -281,7 +300,9 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                   {group.items.map((item, iIdx) => {
                     const isActive =
                       activePage === item.id &&
-                      (item.anchor ? activeAnchor === item.anchor : !activeAnchor);
+                      (item.anchor
+                        ? activeTocId === item.anchor
+                        : !pageHasActiveAnchor);
                     return (
                       <li key={`${item.id}-${item.anchor ?? iIdx}`}>
                         <button
@@ -421,9 +442,9 @@ export const RightToc: React.FC<RightTocProps> = ({
         {/* Negative margin + matching padding keeps the shared focus outline unclipped when the list scrolls;
             py-1 adds the same breathing room above the first and below the last entry. */}
         <div className="-mx-1 min-h-0 overflow-y-auto px-1 py-1">
-          <h4 className="mb-3 text-[12px] font-semibold text-[var(--text-primary)]">
+          <h2 className="mb-3 text-[12px] font-semibold text-[var(--text-primary)]">
             {isZh ? '本页目录' : 'On this page'}
-          </h4>
+          </h2>
           <ul className="space-y-1.5 border-l border-[var(--line-structure)] text-xs">
             {toc.map((item) => {
               const active = activeTocId === item.id;
@@ -449,9 +470,9 @@ export const RightToc: React.FC<RightTocProps> = ({
 
         <div className="space-y-4">
           <div className="border-t border-[var(--line-structure)] pt-4">
-            <h4 className="mb-2 text-[12px] font-semibold text-[var(--text-primary)]">
+            <h2 className="mb-2 text-[12px] font-semibold text-[var(--text-primary)]">
               {isZh ? '快捷操作' : 'Actions'}
-            </h4>
+            </h2>
             <div className="space-y-1 text-xs text-[var(--text-muted)]">
               <a
                 href="https://github.com/superaidc/.github"
@@ -602,6 +623,13 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && filtered[0]) {
+                e.preventDefault();
+                onSelect(filtered[0].pageId, filtered[0].anchor);
+                onClose();
+              }
+            }}
             placeholder={
               isZh
                 ? '搜索智能路由、成本智能、策略实验室、自适应记忆、接口红线...'
@@ -674,12 +702,18 @@ export const AskModal: React.FC<AskModalProps> = ({
   const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const titleId = useId();
+  const handledQuestionRef = useRef<string | null>(null);
 
   // Initial focus, Tab containment, Escape-to-close, scroll lock, and focus restoration.
   useFocusTrap(open, panelRef, onClose, inputRef);
 
   useEffect(() => {
-    if (open && initialQuestion) {
+    if (!open) {
+      handledQuestionRef.current = null;
+      return;
+    }
+    if (initialQuestion && handledQuestionRef.current !== initialQuestion) {
+      handledQuestionRef.current = initialQuestion;
       setHistory((prev) => [
         ...prev,
         { q: initialQuestion, a: answerAiQuestion(initialQuestion, lang) },
@@ -771,7 +805,11 @@ export const AskModal: React.FC<AskModalProps> = ({
               <div className="rounded border border-[var(--line-structure)] bg-[var(--surface-chrome)] px-3 py-2 text-xs font-medium text-[var(--text-primary)]">
                 {item.q}
               </div>
-              <div className="rounded border border-[var(--line-structure)] bg-[var(--surface-bg)] px-3 py-2.5 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+              <div
+                role="status"
+                aria-live="polite"
+                className="rounded border border-[var(--line-structure)] bg-[var(--surface-bg)] px-3 py-2.5 text-[13px] leading-relaxed text-[var(--text-secondary)]"
+              >
                 {item.a}
               </div>
             </div>

@@ -23,6 +23,7 @@ export function useFocusTrap(
     (initialFocusRef?.current ?? focusable()[0] ?? container).focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.isComposing || event.keyCode === 229) return;
       if (event.key === 'Escape') {
         event.preventDefault();
         closeRef.current();
@@ -62,7 +63,7 @@ export function useFocusTrap(
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = previousOverflow;
-      previousFocus?.focus();
+      if (previousFocus?.isConnected) previousFocus.focus();
     };
   }, [open, containerRef, initialFocusRef]);
 }

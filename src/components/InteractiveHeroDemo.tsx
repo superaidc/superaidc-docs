@@ -317,7 +317,7 @@ const TILE_BASE =
 const SELECTED_PILL =
   'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-900';
 const IDLE_PILL =
-  'border-[var(--line-structure)] bg-[var(--surface-chrome)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]';
+  'border-[var(--line-structure)] bg-[var(--surface-chrome)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] secondary-control transition-colors duration-[var(--motion-fast)]';
 
 export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
   lang,
@@ -391,7 +391,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
           <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
             SuperAIDC
           </span>
-          <span className="inline-flex items-center gap-1 rounded bg-[var(--status-success)]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-[var(--status-success)]">
+          <span className="inline-flex items-center gap-1 rounded bg-[var(--status-success)]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-[var(--status-success-text)]">
             <span className="live-dot h-1.5 w-1.5 rounded-full" />
             LIVE
           </span>
@@ -459,7 +459,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                   type="button"
                   onClick={() => setVisualMode('treemap')}
                   aria-pressed={visualMode === 'treemap'}
-                  className={`cursor-pointer rounded px-2 py-0.5 text-[11px] font-medium ${
+                  className={`cursor-pointer rounded px-2 py-0.5 secondary-control transition-colors duration-[var(--motion-fast)] text-[11px] font-medium ${
                     visualMode === 'treemap'
                       ? 'bg-[var(--surface-card)] text-[var(--text-primary)] shadow-[var(--shadow-interactive)]'
                       : 'text-[var(--text-muted)]'
@@ -471,7 +471,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                   type="button"
                   onClick={() => setVisualMode('scatter')}
                   aria-pressed={visualMode === 'scatter'}
-                  className={`cursor-pointer rounded px-2 py-0.5 text-[11px] font-medium ${
+                  className={`cursor-pointer rounded px-2 py-0.5 secondary-control transition-colors duration-[var(--motion-fast)] text-[11px] font-medium ${
                     visualMode === 'scatter'
                       ? 'bg-[var(--surface-card)] text-[var(--text-primary)] shadow-[var(--shadow-interactive)]'
                       : 'text-[var(--text-muted)]'
@@ -484,7 +484,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                 type="button"
                 onClick={() => setOnlyBypass((v) => !v)}
                 aria-pressed={onlyBypass}
-                className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-[var(--text-secondary)]"
+                className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-[var(--text-secondary)] secondary-control transition-colors duration-[var(--motion-fast)]"
               >
                 <span
                   className={`inline-flex h-4 w-7 items-center rounded-full p-0.5 transition-colors ${
@@ -529,7 +529,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                 </div>
                 <div className="flex items-end justify-between gap-2">
                   <span className="font-mono text-lg font-bold text-[var(--text-primary)]">
-                    -77%~91%
+                    77%–91%
                   </span>
                   <span className="text-right text-[11px] text-[var(--text-secondary)]">
                     {isZh
@@ -608,7 +608,6 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                   type="button"
                   onClick={() => onNavigatePage('api')}
                   data-muted={isMuted('gateway')}
-                  aria-pressed={isPressed('gateway')}
                   className={`${TILE_BASE} flex flex-col justify-between p-2.5 ${TILE_TINT.gateway}`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -684,7 +683,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                   fontSize="11.5"
                   fontWeight="600"
                 >
-                  {CAPABILITY_LABELS.engine[lang]} (4.60 / -77%..91%)
+                  {CAPABILITY_LABELS.engine[lang]} (4.60 / 77%–91%)
                 </text>
                 <text x="146" y="48" fill="var(--text-muted)" fontSize="10">
                   {isZh ? '30-turn 全通 · 89.3% 缓存命中' : '30-turn pass · 89.3% cache'}
@@ -894,7 +893,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                   type="button"
                   onClick={() => setFormatMode('formatted')}
                   aria-pressed={formatMode === 'formatted'}
-                  className={`cursor-pointer rounded px-2 py-0.5 ${
+                  className={`cursor-pointer rounded px-2 py-0.5 secondary-control transition-colors duration-[var(--motion-fast)] ${
                     formatMode === 'formatted'
                       ? 'bg-[var(--surface-card)] font-medium text-[var(--text-primary)]'
                       : 'text-[var(--text-muted)]'
@@ -906,7 +905,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                   type="button"
                   onClick={() => setFormatMode('raw')}
                   aria-pressed={formatMode === 'raw'}
-                  className={`cursor-pointer rounded px-2 py-0.5 ${
+                  className={`cursor-pointer rounded px-2 py-0.5 secondary-control transition-colors duration-[var(--motion-fast)] ${
                     formatMode === 'raw'
                       ? 'bg-[var(--surface-card)] font-medium text-[var(--text-primary)]'
                       : 'text-[var(--text-muted)]'

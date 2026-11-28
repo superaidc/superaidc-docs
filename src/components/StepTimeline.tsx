@@ -74,6 +74,18 @@ export const StepTimeline: React.FC<StepTimelineProps> = ({ steps, lang }) => {
         {steps.map((step, idx) => {
           const copyState: CopyState =
             copyFeedback?.idx === idx ? copyFeedback.state : 'idle';
+          const copyLabel =
+            copyState === 'copied'
+              ? lang === 'zh'
+                ? '已复制'
+                : 'Copied'
+              : copyState === 'error'
+                ? lang === 'zh'
+                  ? '复制失败'
+                  : 'Copy failed'
+                : lang === 'zh'
+                  ? '复制'
+                  : 'Copy';
           return (
             <div key={step.number} className="relative">
               {/* Numbered square badge */}
@@ -99,29 +111,17 @@ export const StepTimeline: React.FC<StepTimelineProps> = ({ steps, lang }) => {
                       className="inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-[var(--radius-control)] px-1.5 py-0.5 text-[11px] text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] secondary-control"
                     >
                       {copyState === 'copied' ? (
-                        <Check className="h-3 w-3 text-[var(--status-success)]" />
+                        <Check className="h-3 w-3 text-[var(--status-success-text)]" />
                       ) : copyState === 'error' ? (
                         <AlertCircle className="h-3 w-3 text-[var(--status-danger)]" />
                       ) : (
                         <Copy className="h-3 w-3" />
                       )}
-                      {/* Persistent live region (mounted in every state, like CopyPageButton
-                          and the AccordionSpecs copy button) so assistive tech announces
-                          the text change once the clipboard resolves. */}
-                      <span role="status">
-                        {copyState === 'copied'
-                          ? lang === 'zh'
-                            ? '已复制'
-                            : 'Copied'
-                          : copyState === 'error'
-                            ? lang === 'zh'
-                              ? '复制失败'
-                              : 'Copy failed'
-                            : lang === 'zh'
-                              ? '复制'
-                              : 'Copy'}
-                      </span>
+                      <span>{copyLabel}</span>
                     </button>
+                    <span role="status" className="sr-only">
+                      {copyLabel}
+                    </span>
                   </div>
                   <pre className="overflow-x-auto p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
                     <code>{step.code}</code>
