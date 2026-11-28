@@ -60,7 +60,7 @@ export const HeaderChrome: React.FC<HeaderChromeProps> = ({
   return (
     <header className="sticky top-0 z-40">
       {/* Top Announcement Bar matching Langfuse pure-black bar */}
-      <div className="flex items-center justify-center bg-[var(--announcement-bg)] px-4 py-0 text-center text-[12.5px] text-[var(--announcement-text)]">
+      <div className="flex items-center justify-center bg-[var(--announcement-bg)] px-4 py-0 text-center text-xs text-[var(--announcement-text)]">
         <button
           type="button"
           onClick={() => onSelectPage('overview', 'benchmarks')}
@@ -424,7 +424,7 @@ export const RightToc: React.FC<RightTocProps> = ({
           <h4 className="mb-3 text-[12px] font-semibold text-[var(--text-primary)]">
             {isZh ? '本页目录' : 'On this page'}
           </h4>
-          <ul className="space-y-1.5 border-l border-[var(--line-structure)] text-[12.5px]">
+          <ul className="space-y-1.5 border-l border-[var(--line-structure)] text-xs">
             {toc.map((item) => {
               const active = activeTocId === item.id;
               return (
@@ -452,7 +452,7 @@ export const RightToc: React.FC<RightTocProps> = ({
             <h4 className="mb-2 text-[12px] font-semibold text-[var(--text-primary)]">
               {isZh ? '快捷操作' : 'Actions'}
             </h4>
-            <div className="space-y-1 text-[12.5px] text-[var(--text-muted)]">
+            <div className="space-y-1 text-xs text-[var(--text-muted)]">
               <a
                 href="https://github.com/superaidc/.github"
                 target="_blank"

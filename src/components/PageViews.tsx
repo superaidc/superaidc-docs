@@ -46,7 +46,7 @@ interface PageViewsProps {
 /* Shared composition: section rhythm, heading scale, and lead paragraph measure.
    136px anchor offset = 134px sticky header + 2px breathing room. */
 const SECTION = 'mt-12 scroll-mt-[136px]';
-const HEADING = 'text-[22px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]';
+const HEADING = 'text-[22px] font-semibold tracking-tight text-[var(--text-primary)]';
 const LEAD = 'mt-3 max-w-[72ch] text-[15px] leading-7 text-[var(--text-secondary)]';
 
 export const PageViews: React.FC<PageViewsProps> = ({
@@ -841,7 +841,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
       <div className="mt-12 border-t border-[var(--line-structure)] pt-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-[13.5px] font-medium text-[var(--text-primary)]">
+            <span className="mr-1 text-[13px] font-medium text-[var(--text-primary)]">
               {isZh ? '本页内容对你有帮助吗？' : 'Was this page helpful?'}
             </span>
             <button
@@ -888,7 +888,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
           </a>
         </div>
 
-        <p className="mt-5 text-[12.5px] text-[var(--text-muted)]">
+        <p className="mt-5 text-xs text-[var(--text-muted)]">
           {isZh ? '最后更新于 2026/11/27' : 'Last updated on 2026/11/27'}
         </p>
 
@@ -901,7 +901,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
           >
             <ArrowLeft className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
             <div>
-              <div className="text-[11.5px] text-[var(--text-muted)]">
+              <div className="text-[12px] text-[var(--text-muted)]">
                 {isZh ? '上一节' : 'Previous'}
               </div>
               <div className="text-sm font-medium text-[var(--text-primary)]">
@@ -916,7 +916,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
             className="flex min-h-16 cursor-pointer items-center justify-end gap-3 rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)] px-4 py-3 text-right transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-chrome)]/55 hover:border-[var(--line-strong)]"
           >
             <div>
-              <div className="text-[11.5px] text-[var(--text-muted)]">
+              <div className="text-[12px] text-[var(--text-muted)]">
                 {isZh ? '下一节' : 'Next'}
               </div>
               <div className="text-sm font-medium text-[var(--text-primary)]">
@@ -1100,7 +1100,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line-structure)] px-6 py-3.5 font-mono text-[11.5px] text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line-structure)] px-6 py-3.5 font-mono text-[12px] text-[var(--text-muted)]">
             <span>© 2026 SuperAIDC Lab (github.com/superaidc)</span>
             <span>
               {isZh

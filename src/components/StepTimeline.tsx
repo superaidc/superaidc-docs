@@ -122,7 +122,7 @@ export const StepTimeline: React.FC<StepTimelineProps> = ({ steps, lang }) => {
                       </span>
                     </button>
                   </div>
-                  <pre className="overflow-x-auto p-3.5 text-[12.5px] leading-relaxed text-[var(--text-primary)]">
+                  <pre className="overflow-x-auto p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
                     <code>{step.code}</code>
                   </pre>
                 </div>

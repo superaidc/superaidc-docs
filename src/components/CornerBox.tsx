@@ -89,7 +89,7 @@ export const Callout: React.FC<CalloutProps> = ({
   return (
     <CornerBox
       hatched
-      className={`my-5 px-4 py-3.5 text-[14.5px] leading-relaxed text-[var(--text-primary)] ${className}`}
+      className={`my-5 px-4 py-3.5 text-sm leading-relaxed text-[var(--text-primary)] ${className}`}
     >
       <div className="flex items-start gap-3">
         <span className="mt-0.5 shrink-0">
@@ -257,7 +257,7 @@ export const CornerTable: React.FC<CornerTableProps> = ({
 }) => {
   return (
     <CornerBox className={`my-5 overflow-x-auto bg-[var(--surface-card)] ${className}`}>
-      <table className="w-full border-collapse text-left text-[13.5px]">
+      <table className="w-full border-collapse text-left text-[13px]">
         <thead>
           <tr className="border-b border-[var(--line-structure)] bg-[var(--surface-chrome)]">
             {headers.map((head, idx) => (

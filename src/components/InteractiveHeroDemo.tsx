@@ -391,7 +391,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
           <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
             SuperAIDC
           </span>
-          <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-emerald-700 dark:text-emerald-300">
+          <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-emerald-700 dark:text-emerald-300">
             <span className="live-dot h-1.5 w-1.5 rounded-full" />
             LIVE
           </span>
@@ -552,7 +552,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                     <span className="text-xs font-semibold text-[var(--text-primary)]">
                       {CAPABILITY_LABELS.finops[lang]}
                     </span>
-                    <span className="rounded bg-amber-200/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-900 dark:bg-amber-900/70 dark:text-amber-200">
+                    <span className="rounded bg-amber-200/70 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-amber-900 dark:bg-amber-900/70 dark:text-amber-200">
                       {TILE_ROLE.finops[lang]}
                     </span>
                   </div>
@@ -572,7 +572,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                     <span className="text-xs font-semibold text-[var(--text-primary)]">
                       {CAPABILITY_LABELS.memory[lang]}
                     </span>
-                    <span className="rounded bg-sky-200/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-sky-900 dark:bg-sky-900/70 dark:text-sky-200">
+                    <span className="rounded bg-sky-200/70 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sky-900 dark:bg-sky-900/70 dark:text-sky-200">
                       {TILE_ROLE.memory[lang]}
                     </span>
                   </div>
@@ -595,7 +595,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                     <span className="text-xs font-semibold text-[var(--text-primary)]">
                       {CAPABILITY_LABELS.rsi[lang]}
                     </span>
-                    <span className="rounded bg-emerald-200/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-900 dark:bg-emerald-900/70 dark:text-emerald-200">
+                    <span className="rounded bg-emerald-200/70 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-900 dark:bg-emerald-900/70 dark:text-emerald-200">
                       {TILE_ROLE.rsi[lang]}
                     </span>
                   </div>
@@ -615,7 +615,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                     <span className="text-xs font-semibold text-[var(--text-primary)]">
                       {CAPABILITY_LABELS.gateway[lang]}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--text-muted)]">
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--text-muted)]">
                       <ShieldCheck className="h-3.5 w-3.5" />
                       API →
                     </span>
@@ -767,7 +767,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                         <span className="font-semibold text-[var(--text-primary)]">
                           {CAPABILITY_LABELS[row.id][lang]}
                         </span>
-                        <span className="rounded bg-[var(--surface-chrome)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+                        <span className="rounded bg-[var(--surface-chrome)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
                           {row.tag[lang]}
                         </span>
                       </div>
@@ -821,7 +821,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                     {scenario.name}
                   </span>
                 </div>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11.5px] text-[var(--text-muted)]">
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] text-[var(--text-muted)]">
                   <span>{scenario.timestamp}</span>
                   <span>
                     {isZh ? '决策' : 'decision'}: {scenario.pipelineMs}
@@ -972,7 +972,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                   ))}
                 </div>
               ) : traceTab === 'archive' ? (
-                <pre className="mt-3 overflow-x-auto rounded border border-[var(--line-structure)] bg-[var(--surface-card)] p-3 text-[11.5px] leading-relaxed text-[var(--text-primary)]">
+                <pre className="mt-3 overflow-x-auto rounded border border-[var(--line-structure)] bg-[var(--surface-card)] p-3 text-[12px] leading-relaxed text-[var(--text-primary)]">
                   <code>{scenario.archiveJson}</code>
                 </pre>
               ) : (

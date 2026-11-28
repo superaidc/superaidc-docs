@@ -140,7 +140,7 @@ export const AccordionSpecViewer: React.FC<AccordionSpecViewerProps> = ({
         aria-expanded={open}
         className={`bg-hatched ${TRIGGER_BASE} ${open ? '' : TRIGGER_CLOSED}`}
       >
-        <span className="text-[14.5px] font-medium text-[var(--text-primary)]">
+        <span className="text-sm font-medium text-[var(--text-primary)]">
           {title}
         </span>
         <AccordionIcon open={open} />
@@ -148,7 +148,7 @@ export const AccordionSpecViewer: React.FC<AccordionSpecViewerProps> = ({
 
       <AccordionPanel open={open}>
         <div className="border-t border-[var(--line-structure)] px-4 pt-3 pb-4">
-          <p className="mb-3 text-[13.5px] text-[var(--text-secondary)]">
+          <p className="mb-3 text-[13px] text-[var(--text-secondary)]">
             {subtitle}
           </p>
 
@@ -209,7 +209,7 @@ export const AccordionSpecViewer: React.FC<AccordionSpecViewerProps> = ({
                         : 'Copy Text'}
                 </span>
               </button>
-              <pre className="max-h-72 overflow-auto p-4 pr-24 text-[12.5px] leading-relaxed text-[var(--text-primary)]">
+              <pre className="max-h-72 overflow-auto p-4 pr-24 text-xs leading-relaxed text-[var(--text-primary)]">
                 <code>{activeTab?.code}</code>
               </pre>
             </div>
@@ -256,13 +256,13 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
               aria-expanded={isOpen}
               className={`bg-hatched ${TRIGGER_BASE} ${isOpen ? '' : TRIGGER_CLOSED}`}
             >
-              <span className="text-[14.5px] font-medium text-[var(--text-primary)]">
+              <span className="text-sm font-medium text-[var(--text-primary)]">
                 {faq.question[lang]}
               </span>
               <AccordionIcon open={isOpen} />
             </button>
             <AccordionPanel open={isOpen}>
-              <div className="border-t border-[var(--line-structure)] px-4 py-3.5 text-[14.5px] leading-relaxed text-[var(--text-secondary)]">
+              <div className="border-t border-[var(--line-structure)] px-4 py-3.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                 <p>{faq.answer[lang]}</p>
                 {faq.links && faq.links.length > 0 && (
                   <div className="mt-2.5 flex flex-wrap gap-3 text-[13px]">
@@ -301,7 +301,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
               ? '还有其他关于 SuperAIDC 的问题？输入并提问...'
               : 'Ask another question about SuperAIDC...'
           }
-          className="min-h-6 min-w-0 flex-1 bg-transparent text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+          className="min-h-6 min-w-0 flex-1 bg-transparent text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
         />
         <button
           type="submit"
