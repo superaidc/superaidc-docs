@@ -83,7 +83,7 @@ export const StepTimeline: React.FC<StepTimelineProps> = ({ steps, lang }) => {
               <h3 className="text-[17px] font-semibold tracking-tight text-[var(--text-primary)]">
                 {step.title}
               </h3>
-              <div className="mt-2 space-y-2.5 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+              <div className="mt-2 space-y-2.5 text-[15px] leading-7 text-[var(--text-secondary)]">
                 {step.description}
               </div>
               {step.code && (
