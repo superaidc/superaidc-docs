@@ -423,8 +423,7 @@ pre,
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
+    transition: none !important;
   }
   /* Staggered entrances and pulses become static; content stays fully visible */
   .topics-capability,
