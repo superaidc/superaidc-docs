@@ -5,6 +5,7 @@ import {
   answerAiQuestion,
   MAIN_FAQS,
   PAGE_META,
+  PAGE_ORDER,
   PAGE_TOC,
   SEARCH_ENTRIES,
   SIDEBAR_GROUPS,
@@ -47,6 +48,29 @@ test('API contents retain the repos ID with capability-oriented labels', () => {
     id: 'repos',
     label: { zh: '能力职责', en: 'Capability Responsibilities' },
   });
+});
+
+test('every navigation anchor resolves to a TOC entry', () => {
+  const targets = [
+    ...SIDEBAR_GROUPS.flatMap((group) =>
+      group.items.map((item) => [item.id, item.anchor]),
+    ),
+    ...SEARCH_ENTRIES.map((entry) => [entry.pageId, entry.anchor]),
+    ...MAIN_FAQS.flatMap((faq) =>
+      (faq.links ?? []).map((link) => [link.pageId, link.anchor]),
+    ),
+  ];
+  const missing = targets.filter(
+    ([pageId, anchor]) =>
+      anchor !== undefined &&
+      !PAGE_TOC[pageId].some(({ id }) => id === anchor),
+  );
+  assert.deepEqual(missing, []);
+});
+
+test('PAGE_ORDER covers each page exactly once', () => {
+  assert.deepEqual([...PAGE_ORDER].sort(), Object.keys(PAGE_TOC).sort());
+  assert.equal(new Set(PAGE_ORDER).size, PAGE_ORDER.length);
 });
 
 test('AI answers route canonical capability names and every other branch in both languages', () => {

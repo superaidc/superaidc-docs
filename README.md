@@ -15,6 +15,22 @@ npm run build    # TypeScript check + production build → dist/index.html (sing
 npm run preview  # Preview the production build
 ```
 
+## 验证 / Verification
+
+需要 Node.js 22.6 或更高版本。
+
+```bash
+npm test         # Content and clipboard regression tests
+npm run build    # TypeScript and production build
+```
+
+可选真实浏览器回归，需要本地预览运行在 `http://127.0.0.1:5173/`：
+
+```bash
+npm install --no-save playwright
+npm run test:browser
+```
+
 ## 技术栈 / Tech Stack
 
 - **Framework**: React 19 + TypeScript 7

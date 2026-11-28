@@ -1,13 +1,17 @@
 {
   "name": "superaidc-docs",
   "version": "5.0.0",
+  "engines": {
+    "node": ">=22.6"
+  },
   "description": "SuperAIDC bilingual product introduction & documentation site",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types --test tests/content.test.mjs"
+    "test": "node --experimental-strip-types --test \"tests/**/*.test.mjs\"",
+    "test:browser": "node scripts/verify-browser.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.81.0",
