@@ -95,6 +95,7 @@ export const StepTimeline: React.FC<StepTimelineProps> = ({ steps, lang }) => {
                     <button
                       type="button"
                       onClick={() => handleCopy(idx, step.code!)}
+                      aria-label={lang === 'zh' ? '复制' : 'Copy'}
                       className="inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-[var(--radius-control)] px-1.5 py-0.5 text-[11px] text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] secondary-control"
                     >
                       {copyState === 'copied' ? (

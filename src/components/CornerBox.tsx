@@ -174,6 +174,7 @@ export const CopyPageButton: React.FC<CopyPageButtonProps> = ({
           ref={copyButtonRef}
           type="button"
           onClick={handleCopy}
+          aria-label={lang === 'zh' ? '复制页面' : 'Copy page'}
           className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] secondary-control"
         >
           {copyState === 'copied' ? (

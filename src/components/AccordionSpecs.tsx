@@ -183,6 +183,7 @@ export const AccordionSpecViewer: React.FC<AccordionSpecViewerProps> = ({
               <button
                 type="button"
                 onClick={handleCopy}
+                aria-label={lang === 'zh' ? '复制文本' : 'Copy Text'}
                 title={lang === 'zh' ? '复制文本' : 'Copy Text'}
                 className="absolute top-2.5 right-2.5 z-10 inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-control)] border border-[var(--line-structure)] bg-[var(--surface-card)] px-2 py-1 text-[11px] text-[var(--text-secondary)] shadow-[var(--shadow-interactive)] transition-colors duration-[var(--motion-fast)] secondary-control"
               >
