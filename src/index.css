@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --surface-bg: #faf9f6;
   --surface-chrome: #f4f3ef;
   --surface-card: #ffffff;
@@ -39,6 +40,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --surface-bg: #0c0c0f;
   --surface-chrome: #131317;
   --surface-card: #18181d;
