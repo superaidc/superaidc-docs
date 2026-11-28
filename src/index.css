@@ -154,6 +154,12 @@ pre,
   outline-offset: 2px;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  :where(button:not(:disabled), a:not([aria-disabled='true'])):active {
+    translate: 0 1px;
+  }
+}
+
 .page-enter {
   animation: page-enter var(--motion-enter) var(--ease-enter) both;
 }
