@@ -98,7 +98,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
           </span>
         </button>
         {mobileTocOpen && (
-          <div className="panel-enter mt-1 rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)] p-2 text-xs shadow-sm">
+          <div className="panel-enter mt-1 rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)] p-2 text-xs shadow-[var(--shadow-interactive)]">
             {toc.map((t) => (
               <button
                 key={t.id}

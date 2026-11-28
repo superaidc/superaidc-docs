@@ -77,7 +77,7 @@ export const StepTimeline: React.FC<StepTimelineProps> = ({ steps, lang }) => {
           return (
             <div key={step.number} className="relative">
               {/* Numbered square badge */}
-              <span className="absolute -left-9 top-0.5 flex h-7 w-7 items-center justify-center rounded border border-[var(--line-structure)] bg-[var(--surface-card)] font-mono text-xs font-semibold text-[var(--text-primary)] shadow-2xs">
+              <span className="absolute -left-9 top-0.5 flex h-7 w-7 items-center justify-center rounded border border-[var(--line-structure)] bg-[var(--surface-card)] font-mono text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-interactive)]">
                 {step.number}
               </span>
               <h3 className="text-[17px] font-semibold tracking-tight text-[var(--text-primary)]">

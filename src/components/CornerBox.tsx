@@ -169,7 +169,7 @@ export const CopyPageButton: React.FC<CopyPageButtonProps> = ({
         }
       }}
     >
-      <div className="inline-flex overflow-hidden rounded-[var(--radius-control)] border border-[var(--line-structure)] bg-[var(--surface-card)] shadow-2xs">
+      <div className="inline-flex overflow-hidden rounded-[var(--radius-control)] border border-[var(--line-structure)] bg-[var(--surface-card)] shadow-[var(--shadow-interactive)]">
         <button
           ref={copyButtonRef}
           type="button"
@@ -213,7 +213,7 @@ export const CopyPageButton: React.FC<CopyPageButtonProps> = ({
       {open && (
         <div
           onMouseLeave={() => setOpen(false)}
-          className="absolute top-full right-0 z-30 mt-1.5 w-56 rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)] p-1 shadow-lg"
+          className="absolute top-full right-0 z-30 mt-1.5 w-56 rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)] p-1 shadow-[var(--shadow-floating)]"
         >
           <button
             type="button"
