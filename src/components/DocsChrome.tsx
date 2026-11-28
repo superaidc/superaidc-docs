@@ -79,7 +79,7 @@ export const HeaderChrome: React.FC<HeaderChromeProps> = ({
               onClick={onOpenMobileNav}
               aria-label={isZh ? '打开导航菜单' : 'Open navigation menu'}
               aria-haspopup="dialog"
-              className={`inline-flex min-w-8 cursor-pointer items-center justify-center border border-[var(--line-structure)] bg-[var(--surface-card)] p-1.5 text-[var(--text-secondary)] lg:hidden ${CONTROL_BASE} hover:border-[var(--line-strong)] hover:bg-[var(--surface-elevated)] hover:text-[var(--text-primary)]`}
+              className={`inline-flex min-w-8 cursor-pointer items-center justify-center border border-[var(--line-structure)] bg-[var(--surface-card)] p-1.5 text-[var(--text-secondary)] lg:hidden ${CONTROL_BASE} secondary-control`}
             >
               <Menu className="h-4 w-4" />
             </button>
@@ -142,7 +142,7 @@ export const HeaderChrome: React.FC<HeaderChromeProps> = ({
               onClick={onOpenSearch}
               aria-label={isZh ? '搜索文档' : 'Search documentation'}
               aria-haspopup="dialog"
-              className={`inline-flex cursor-pointer items-center gap-6 border border-[var(--line-structure)] bg-[var(--surface-card)] px-2.5 py-1 text-xs text-[var(--text-muted)] ${CONTROL_BASE} hover:border-[var(--line-strong)] hover:bg-[var(--surface-elevated)] hover:text-[var(--text-primary)]`}
+              className={`inline-flex cursor-pointer items-center gap-6 border border-[var(--line-structure)] bg-[var(--surface-card)] px-2.5 py-1 text-xs text-[var(--text-muted)] ${CONTROL_BASE} secondary-control`}
             >
               <span className="inline-flex items-center gap-1.5">
                 <Search className="h-3.5 w-3.5" />
@@ -160,7 +160,7 @@ export const HeaderChrome: React.FC<HeaderChromeProps> = ({
               type="button"
               onClick={onToggleLang}
               title={isZh ? 'Switch to English (L)' : '切换至中文 (L)'}
-              className={`inline-flex cursor-pointer items-center gap-1.5 border border-[var(--line-structure)] bg-[var(--surface-card)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] ${CONTROL_BASE} hover:border-[var(--line-strong)] hover:bg-[var(--surface-elevated)]`}
+              className={`inline-flex cursor-pointer items-center gap-1.5 border border-[var(--line-structure)] bg-[var(--surface-card)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] ${CONTROL_BASE} secondary-control`}
             >
               <Languages className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
               <span>{isZh ? '中文 / EN' : 'EN / 中文'}</span>
@@ -187,7 +187,7 @@ export const HeaderChrome: React.FC<HeaderChromeProps> = ({
             <button
               type="button"
               onClick={() => onSelectPage('overview', 'get-started')}
-              className={`hidden cursor-pointer items-center gap-1.5 border border-[var(--line-structure)] bg-[var(--surface-card)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] md:inline-flex ${CONTROL_BASE} hover:border-[var(--line-strong)] hover:bg-[var(--surface-elevated)]`}
+              className={`hidden cursor-pointer items-center gap-1.5 border border-[var(--line-structure)] bg-[var(--surface-card)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] md:inline-flex ${CONTROL_BASE} secondary-control`}
             >
               <span>{isZh ? '快速部署' : 'Quickstart'}</span>
               <kbd className="rounded border border-[var(--line-structure)] bg-[var(--surface-chrome)] px-1 font-mono text-[10px] text-[var(--text-muted)]">
@@ -613,7 +613,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={isZh ? '关闭搜索 (ESC)' : 'Close search (ESC)'}
-            className={`min-h-8 cursor-pointer rounded-[var(--radius-control)] border border-[var(--line-structure)] px-2 font-mono text-[10px] text-[var(--text-muted)] ${CONTROL_TRANSITION} hover:border-[var(--line-strong)] hover:bg-[var(--surface-elevated)] hover:text-[var(--text-primary)]`}
+            className={`min-h-8 cursor-pointer rounded-[var(--radius-control)] border border-[var(--line-structure)] px-2 font-mono text-[10px] text-[var(--text-muted)] ${CONTROL_TRANSITION} secondary-control`}
           >
             ESC
           </button>
@@ -757,7 +757,7 @@ export const AskModal: React.FC<AskModalProps> = ({
                     key={qp}
                     type="button"
                     onClick={() => send(qp)}
-                    className={`min-h-8 cursor-pointer rounded-[var(--radius-control)] border border-[var(--line-structure)] bg-[var(--surface-chrome)] px-2.5 py-1 text-xs text-[var(--text-primary)] ${CONTROL_TRANSITION} hover:border-[var(--line-strong)] hover:bg-[var(--surface-elevated)]`}
+                    className={`min-h-8 cursor-pointer rounded-[var(--radius-control)] border border-[var(--line-structure)] bg-[var(--surface-chrome)] px-2.5 py-1 text-xs text-[var(--text-primary)] ${CONTROL_TRANSITION} secondary-control`}
                   >
                     {qp}
                   </button>

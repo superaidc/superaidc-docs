@@ -160,6 +160,12 @@ pre,
   }
 }
 
+.secondary-control:not([aria-pressed='true']):hover {
+  border-color: var(--line-strong);
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+}
+
 .page-enter {
   animation: page-enter var(--motion-enter) var(--ease-enter) both;
 }

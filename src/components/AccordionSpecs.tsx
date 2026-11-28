@@ -184,7 +184,7 @@ export const AccordionSpecViewer: React.FC<AccordionSpecViewerProps> = ({
                 type="button"
                 onClick={handleCopy}
                 title={lang === 'zh' ? '复制文本' : 'Copy Text'}
-                className="absolute top-2.5 right-2.5 z-10 inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-control)] border border-[var(--line-structure)] bg-[var(--surface-card)] px-2 py-1 text-[11px] text-[var(--text-secondary)] shadow-2xs transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-chrome)] hover:text-[var(--text-primary)]"
+                className="absolute top-2.5 right-2.5 z-10 inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-control)] border border-[var(--line-structure)] bg-[var(--surface-card)] px-2 py-1 text-[11px] text-[var(--text-secondary)] shadow-2xs transition-colors duration-[var(--motion-fast)] secondary-control"
               >
                 {copyState === 'copied' ? (
                   <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />

@@ -851,7 +851,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
               className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[var(--radius-control)] border px-2.5 py-1 text-xs font-medium transition-colors duration-[var(--motion-fast)] ${
                 helpfulVote === 'good'
                   ? 'border-emerald-600 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                  : 'border-[var(--line-structure)] bg-[var(--surface-card)] text-[var(--text-secondary)] hover:bg-[var(--surface-chrome)]/55'
+                  : 'border-[var(--line-structure)] bg-[var(--surface-card)] text-[var(--text-secondary)] secondary-control'
               }`}
             >
               <ThumbsUp className="h-3.5 w-3.5" />
@@ -864,7 +864,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
               className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[var(--radius-control)] border px-2.5 py-1 text-xs font-medium transition-colors duration-[var(--motion-fast)] ${
                 helpfulVote === 'bad'
                   ? 'border-rose-600 bg-rose-500/15 text-rose-700 dark:text-rose-300'
-                  : 'border-[var(--line-structure)] bg-[var(--surface-card)] text-[var(--text-secondary)] hover:bg-[var(--surface-chrome)]/55'
+                  : 'border-[var(--line-structure)] bg-[var(--surface-card)] text-[var(--text-secondary)] secondary-control'
               }`}
             >
               <ThumbsDown className="h-3.5 w-3.5" />
@@ -881,7 +881,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
             href="https://github.com/superaidc"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-8 items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-structure)] bg-[var(--surface-card)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-chrome)] hover:text-[var(--text-primary)]"
+            className="inline-flex min-h-8 items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-structure)] bg-[var(--surface-card)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] secondary-control"
           >
             <LifeBuoy className="h-3.5 w-3.5" />
             <span>{isZh ? 'GitHub 组织支持' : 'Support'}</span>
@@ -897,7 +897,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
           <button
             type="button"
             onClick={() => onNavigatePage(prevPage)}
-            className="flex min-h-16 cursor-pointer items-center gap-3 rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)] px-4 py-3 text-left transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-chrome)]/55 hover:border-[var(--line-strong)]"
+            className="flex min-h-16 cursor-pointer items-center gap-3 rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)] px-4 py-3 text-left transition-colors duration-[var(--motion-fast)] secondary-control"
           >
             <ArrowLeft className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
             <div>
@@ -913,7 +913,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
           <button
             type="button"
             onClick={() => onNavigatePage(nextPage)}
-            className="flex min-h-16 cursor-pointer items-center justify-end gap-3 rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)] px-4 py-3 text-right transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-chrome)]/55 hover:border-[var(--line-strong)]"
+            className="flex min-h-16 cursor-pointer items-center justify-end gap-3 rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)] px-4 py-3 text-right transition-colors duration-[var(--motion-fast)] secondary-control"
           >
             <div>
               <div className="text-[12px] text-[var(--text-muted)]">

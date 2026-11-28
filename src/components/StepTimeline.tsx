@@ -95,7 +95,7 @@ export const StepTimeline: React.FC<StepTimelineProps> = ({ steps, lang }) => {
                     <button
                       type="button"
                       onClick={() => handleCopy(idx, step.code!)}
-                      className="inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-[var(--radius-control)] px-1.5 py-0.5 text-[11px] text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-card)] hover:text-[var(--text-primary)]"
+                      className="inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-[var(--radius-control)] px-1.5 py-0.5 text-[11px] text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] secondary-control"
                     >
                       {copyState === 'copied' ? (
                         <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />

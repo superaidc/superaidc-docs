@@ -174,7 +174,7 @@ export const CopyPageButton: React.FC<CopyPageButtonProps> = ({
           ref={copyButtonRef}
           type="button"
           onClick={handleCopy}
-          className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-chrome)] hover:text-[var(--text-primary)]"
+          className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] secondary-control"
         >
           {copyState === 'copied' ? (
             <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -203,7 +203,7 @@ export const CopyPageButton: React.FC<CopyPageButtonProps> = ({
           aria-label={lang === 'zh' ? '更多复制选项' : 'More copy options'}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="min-h-8 cursor-pointer border-l border-[var(--line-structure)] px-1.5 py-1 text-[var(--text-muted)] transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-chrome)] hover:text-[var(--text-primary)]"
+          className="min-h-8 cursor-pointer border-l border-[var(--line-structure)] px-1.5 py-1 text-[var(--text-muted)] transition-colors duration-[var(--motion-fast)] secondary-control"
         >
           <ChevronDown className="h-3.5 w-3.5" />
         </button>
@@ -224,7 +224,7 @@ export const CopyPageButton: React.FC<CopyPageButtonProps> = ({
               copyButtonRef.current?.focus();
               handleCopy();
             }}
-            className="flex min-h-8 w-full cursor-pointer items-center rounded-[var(--radius-control)] px-2.5 py-1.5 text-left text-xs text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-chrome)] hover:text-[var(--text-primary)]"
+            className="flex min-h-8 w-full cursor-pointer items-center rounded-[var(--radius-control)] px-2.5 py-1.5 text-left text-xs text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] secondary-control"
           >
             {lang === 'zh' ? '复制为 Markdown' : 'Copy as Markdown'}
           </button>
@@ -234,7 +234,7 @@ export const CopyPageButton: React.FC<CopyPageButtonProps> = ({
               onOpenContracts();
               setOpen(false);
             }}
-            className="flex min-h-8 w-full cursor-pointer items-center rounded-[var(--radius-control)] px-2.5 py-1.5 text-left text-xs text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-chrome)] hover:text-[var(--text-primary)]"
+            className="flex min-h-8 w-full cursor-pointer items-center rounded-[var(--radius-control)] px-2.5 py-1.5 text-left text-xs text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] secondary-control"
           >
             {lang === 'zh' ? '查看平台规范' : 'View platform contracts'}
           </button>
