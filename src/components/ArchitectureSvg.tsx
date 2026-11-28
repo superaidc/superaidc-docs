@@ -57,8 +57,8 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             fontWeight="600"
           >
             {isZh
-              ? '同步请求主路径（aidc-engine :4000 → LiteLLM :4100）'
-              : 'Synchronous Ingress & Six-Layer Path (:4000 → :4100)'}
+              ? '同步请求主路径：智能路由 → 模型网关'
+              : 'Synchronous path: Intelligent Routing → Model Gateway'}
           </text>
           <text
             x="776"
@@ -222,7 +222,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             markerEnd="url(#aidc-arrow)"
           />
 
-          {/* Card 4: LiteLLM Gateway & L6 Escalation */}
+          {/* Card 4: Model Gateway & L6 Escalation */}
           <g filter="url(#aidc-card-shadow)">
             <rect
               x="632"
@@ -235,10 +235,10 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             />
           </g>
           <text x="644" y="74" fill="var(--text-primary)" fontSize="13" fontWeight="600">
-            {isZh ? 'LiteLLM + L6 回程' : 'LiteLLM + L6 Gate'}
+            {isZh ? '模型网关' : 'Model Gateway'}
           </text>
           <text x="644" y="96" fill="var(--text-secondary)" fontSize="11.5">
-            {isZh ? '仅做 :4100 模型转发' : 'Pure :4100 gateway only'}
+            {isZh ? '仅做模型转发 + L6' : 'Forwarding only + L6'}
           </text>
           <text x="644" y="114" fill="var(--text-secondary)" fontSize="11.5">
             {isZh ? '429/5xx/空输出自动升级' : 'fast → work → plan retry'}
@@ -250,7 +250,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             fontSize="10.5"
             className="font-mono"
           >
-            archive p4-1 JSONL
+            JSONL archive
           </text>
 
           {/* Connector down to Bypass Container */}
@@ -289,8 +289,8 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
           />
           <text x="40" y="248" fill="var(--text-primary)" fontSize="13.5" fontWeight="600">
             {isZh
-              ? '解耦旁路生态（严格不进入 aidc-engine 主链路与 LiteLLM 路由表）'
-              : 'Decoupled Bypass Ecosystem (Isolated from Main Path & LiteLLM)'}
+              ? '解耦旁路能力（严格不进入主请求链路与网关路由表）'
+              : 'Decoupled bypass capabilities (never on the main request path)'}
           </text>
           <text
             x="760"
@@ -302,7 +302,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             {isZh ? 'HARD 架构红线隔离' : 'HARD Architectural Redlines'}
           </text>
 
-          {/* Bypass Card 1: aidc-finops */}
+          {/* Bypass Card 1: Cost Intelligence */}
           <g filter="url(#aidc-card-shadow)">
             <rect
               x="44"
@@ -315,7 +315,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             />
           </g>
           <text x="58" y="294" fill="var(--text-primary)" fontSize="13" fontWeight="600">
-            aidc-finops (:8090)
+            {isZh ? '成本智能' : 'Cost Intelligence'}
           </text>
           <text x="58" y="316" fill="var(--text-secondary)" fontSize="11.5">
             {isZh
@@ -339,10 +339,10 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             fontSize="10.5"
             className="font-mono"
           >
-            uuid5 dedup · mig 001–015
+            uuid5 dedup · fail-closed
           </text>
 
-          {/* Bypass Card 2: session-memory-poc */}
+          {/* Bypass Card 2: Adaptive Memory */}
           <g filter="url(#aidc-card-shadow)">
             <rect
               x="292"
@@ -355,17 +355,17 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             />
           </g>
           <text x="306" y="294" fill="var(--text-primary)" fontSize="13" fontWeight="600">
-            session-memory-poc
+            {isZh ? '自适应记忆' : 'Adaptive Memory'}
           </text>
           <text x="306" y="316" fill="var(--text-secondary)" fontSize="11.5">
             {isZh
-              ? '双轨：claude-mem (:37701) + Mem0'
+              ? '双轨：claude-mem + Mem0'
               : 'Dual-track: claude-mem + Mem0'}
           </text>
           <text x="306" y="334" fill="var(--text-secondary)" fontSize="11.5">
             {isZh
-              ? 'V5 跨端 SessionCheckpoint v1'
-              : 'V5 Git-verified SessionCheckpoint'}
+              ? '跨端 SessionCheckpoint v1'
+              : 'Git-verified SessionCheckpoint v1'}
           </text>
           <text x="306" y="352" fill="var(--text-secondary)" fontSize="11.5">
             {isZh
@@ -382,7 +382,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             stdio MCP 2025-06-18 (ro)
           </text>
 
-          {/* Bypass Card 3: aidc-rsi-poc (Yellow highlight!) */}
+          {/* Bypass Card 3: Policy Lab (Yellow highlight!) */}
           <g filter="url(#aidc-card-shadow)">
             <rect
               x="540"
@@ -409,7 +409,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             fontSize="12.5"
             fontWeight="600"
           >
-            {isZh ? 'aidc-rsi-poc (G0–G6 外环)' : 'aidc-rsi-poc (G0–G6 Loop)'}
+            {isZh ? '策略实验室 (G0–G6 外环)' : 'Policy Lab (G0–G6 Loop)'}
           </text>
           <text x="554" y="316" fill="var(--text-secondary)" fontSize="11.5">
             {isZh
@@ -466,9 +466,9 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             markerEnd="url(#aidc-arrow)"
           />
           <rect
-            x="232"
+            x="210"
             y="421"
-            width="336"
+            width="380"
             height="20"
             rx="3"
             fill="var(--surface-card)"
@@ -481,8 +481,8 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             fontSize="11"
           >
             {isZh
-              ? '所有旁路模型调用仅走 LiteLLM :4100 · 严禁触碰 Hermes memory'
-              : 'All bypass LLM calls route only via :4100 · Hermes memory read-only'}
+              ? '所有旁路模型调用仅走模型网关 · 严禁触碰本地记忆'
+              : 'Bypass model calls go via Model Gateway · local memory read-only'}
           </text>
         </svg>
       </div>

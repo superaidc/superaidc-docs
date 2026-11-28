@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Activity,
   ArrowUpRight,
@@ -7,7 +7,7 @@ import {
   ShieldCheck,
   Terminal,
 } from 'lucide-react';
-import type { Lang, PageId } from '../types';
+import type { BiText, Lang, PageId } from '../types';
 
 interface InteractiveHeroDemoProps {
   lang: Lang;
@@ -180,6 +180,144 @@ x-aidc-route-mode: auto
 ];
 
 type ModuleFilter = 'all' | 'engine' | 'finops' | 'rsi' | 'memory';
+type CapabilityId = Exclude<ModuleFilter, 'all'> | 'gateway';
+
+/* Product-facing capability names (presentation only; page IDs stay unchanged) */
+const CAPABILITY_LABELS: Record<CapabilityId, BiText> = {
+  engine: { zh: '智能路由', en: 'Intelligent Routing' },
+  finops: { zh: '成本智能', en: 'Cost Intelligence' },
+  memory: { zh: '自适应记忆', en: 'Adaptive Memory' },
+  rsi: { zh: '策略实验室', en: 'Policy Lab' },
+  gateway: { zh: '模型网关', en: 'Model Gateway' },
+};
+
+const FILTER_OPTIONS: { id: ModuleFilter; label: BiText }[] = [
+  { id: 'all', label: { zh: '全部能力', en: 'All' } },
+  { id: 'engine', label: CAPABILITY_LABELS.engine },
+  { id: 'finops', label: CAPABILITY_LABELS.finops },
+  { id: 'rsi', label: CAPABILITY_LABELS.rsi },
+  { id: 'memory', label: CAPABILITY_LABELS.memory },
+];
+
+/* Static tints and copy keep every tile in a fixed position; only state changes. */
+const TILE_TINT: Record<CapabilityId, string> = {
+  engine:
+    'border-indigo-200 bg-indigo-50/85 dark:border-indigo-900/60 dark:bg-indigo-950/35',
+  finops: 'border-amber-200 bg-amber-50/85 dark:border-amber-900/60 dark:bg-amber-950/30',
+  memory: 'border-sky-200 bg-sky-50/85 dark:border-sky-900/60 dark:bg-sky-950/30',
+  rsi: 'border-emerald-200 bg-emerald-50/85 dark:border-emerald-900/60 dark:bg-emerald-950/30',
+  gateway: 'border-zinc-300 bg-zinc-100/90 dark:border-zinc-700 dark:bg-zinc-800/70',
+};
+
+const TILE_ROLE: Record<CapabilityId, BiText> = {
+  engine: { zh: '主链路', en: 'Primary path' },
+  finops: { zh: '只读旁路', en: 'Read-only bypass' },
+  memory: { zh: '只读旁路', en: 'Read-only bypass' },
+  rsi: { zh: '外环旁路', en: 'Outer-loop bypass' },
+  gateway: { zh: '模型转发', en: 'Model forwarding' },
+};
+
+const TILE_DETAIL: Record<CapabilityId, BiText> = {
+  engine: {
+    zh: '规则分层 · Fast/Slow 双车道 · 缓存证据保留 · 失败自动升级',
+    en: 'Rule-based tiers · Fast/Slow lanes · cache preserved · automatic escalation',
+  },
+  finops: {
+    zh: '只读成本账本 · 4 类 fail-closed 成本口径 · 原币种对账与月结导出',
+    en: 'Read-only ledger · 4 fail-closed cost bases · reconciliation, close & export',
+  },
+  memory: {
+    zh: '跨会话记忆与 Git 校验检查点，实现跨客户端交接',
+    en: 'Cross-session memory with Git-verified checkpoints for client handoff',
+  },
+  rsi: {
+    zh: '门禁评审与配对评估驱动的外环策略实验',
+    en: 'Outer-loop policy experiments driven by gated review and paired evaluations',
+  },
+  gateway: {
+    zh: '纯模型网关：虚拟密钥与预算控制，不承载路由决策',
+    en: 'Pure model gateway: virtual keys & budget control, no routing decisions',
+  },
+};
+
+interface EvidenceRow {
+  id: Exclude<CapabilityId, 'gateway'>;
+  tag: BiText;
+  summary: BiText;
+  metric: string;
+  targetPage: PageId;
+}
+
+const EVIDENCE_ROWS: EvidenceRow[] = [
+  {
+    id: 'engine',
+    tag: { zh: '主链路 · 自动分层', en: 'Primary path · auto-tiered' },
+    summary: {
+      zh: '自动分层路由：成本降低 77%–91%（盲评 4.60 vs all-plan 4.57），缓存命中 89.3%',
+      en: 'Auto-tiered routing: 77%–91% savings (4.60 vs 4.57 blind score), 89.3% cache hit',
+    },
+    metric: 'p95 40.67 ms',
+    targetPage: 'engine',
+  },
+  {
+    id: 'finops',
+    tag: { zh: '只读旁路 · 4 类口径', en: 'Read-only bypass · 4 cost bases' },
+    summary: {
+      zh: '只读旁路账本：4 类 fail-closed 成本口径、原币种对账、月结与 FOCUS 导出',
+      en: 'Read-only ledger: 4 fail-closed cost bases, CNY/USD reconciliation, month-end close and FOCUS export',
+    },
+    metric: 'FOCUS 1.4',
+    targetPage: 'finops',
+  },
+  {
+    id: 'rsi',
+    tag: { zh: '外环旁路 · 门控演进', en: 'Outer loop · gated evolution' },
+    summary: {
+      zh: '外环策略实验：门禁评审 + 24 组固化配对评估 + 按用户隔离的记忆',
+      en: 'Outer-loop policy experiments: gated review + 24 frozen paired evaluations + per-user isolated memory',
+    },
+    metric: '24 pairs',
+    targetPage: 'rsi',
+  },
+  {
+    id: 'memory',
+    tag: { zh: '旁路 · 跨会话记忆', en: 'Bypass · cross-session memory' },
+    summary: {
+      zh: '双轨旁路记忆 + Git 校验检查点，实现跨客户端交接（6 轮实测）',
+      en: 'Dual-track bypass memory + Git-verified checkpoints for cross-client handoff (6-round field test)',
+    },
+    metric: '6 rounds',
+    targetPage: 'memory',
+  },
+];
+
+/* Request journey: fixed step labels; every detail value comes from the selected scenario. */
+const TRACE_JOURNEY: {
+  label: BiText;
+  mono?: boolean;
+  detail: (scenario: TraceScenario, lang: Lang) => string;
+}[] = [
+  { label: { zh: '收到请求', en: 'Request received' }, detail: (s, lang) => s.input[lang] },
+  {
+    label: { zh: '完成决策', en: 'Decision made' },
+    mono: true,
+    detail: (s) => `score ${s.score} → ${s.alias} · ${s.tier}`,
+  },
+  {
+    label: { zh: '质量校验', en: 'Quality verified' },
+    mono: true,
+    detail: (s) => s.gateAction,
+  },
+  { label: { zh: '返回响应', en: 'Response returned' }, detail: (s, lang) => s.output[lang] },
+];
+
+const TILE_BASE =
+  'topics-capability group relative cursor-pointer rounded border text-left';
+
+const SELECTED_PILL =
+  'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-900';
+const IDLE_PILL =
+  'border-[var(--line-structure)] bg-[var(--surface-chrome)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]';
 
 export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
   lang,
@@ -198,58 +336,52 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
   const [visualMode, setVisualMode] = useState<'treemap' | 'scatter'>('treemap');
   const [onlyBypass, setOnlyBypass] = useState(false);
 
+  // Live motion only runs while the demo is on screen.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.05 },
+    );
+    observer.observe(rootRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   const scenario =
     SCENARIOS.find((s) => s.id === selectedScenarioId) ?? SCENARIOS[0];
 
-  const evidenceRows = [
-    {
-      module: 'engine' as ModuleFilter,
-      repo: 'aidc-lab',
-      trace: 'aidc-auto · L1–L6',
-      summary: isZh
-        ? '自动分层路由：成本降低 77%–91%（盲评 4.60 vs all-plan 4.57），缓存命中 89.3%'
-        : 'Auto-tiered routing: 77%–91% savings (4.60 vs 4.57 blind score), 89.3% cache hit',
-      metric: 'p95 40.67 ms',
-      targetPage: 'engine' as PageId,
-    },
-    {
-      module: 'finops' as ModuleFilter,
-      repo: 'aidc-finops',
-      trace: 'PG16 · FOCUS 1.4',
-      summary: isZh
-        ? '只读旁路账本（:8090）：4 类 fail-closed 成本口径、原币种对账、月结与 FOCUS 导出'
-        : 'Read-only ledger (:8090): 4 fail-closed cost bases, CNY/USD reconciliation, FOCUS 1.4',
-      metric: 'mig 001–015',
-      targetPage: 'finops' as PageId,
-    },
-    {
-      module: 'rsi' as ModuleFilter,
-      repo: 'aidc-rsi-poc',
-      trace: 'Brain · G0–G6',
-      summary: isZh
-        ? '外环五层解耦：G0–G6 门禁 + 24 组固化配对评估 + Mem0 user_id 隔离'
-        : '5-layer decoupled outer loop: G0–G6 gates + 24 frozen paired tasks + Mem0 isolation',
-      metric: '90/90 tests',
-      targetPage: 'rsi' as PageId,
-    },
-    {
-      module: 'memory' as ModuleFilter,
-      repo: 'session-memory-poc',
-      trace: 'Checkpoint v1 · MCP',
-      summary: isZh
-        ? 'claude-mem + Mem0 双轨旁路 + Git 校验跨端交接（Claude Code ↔ Pi 6 轮实测）'
-        : 'claude-mem + Mem0 dual track + Git-verified handoff (Claude Code ↔ Pi 6 rounds)',
-      metric: '60+43 checks',
-      targetPage: 'memory' as PageId,
-    },
-  ].filter((r) => {
-    if (onlyBypass && r.module === 'engine') return false;
+  // Engine is the primary path, so selecting it also clears "Bypass only".
+  const selectModule = (next: ModuleFilter) => {
+    setModuleFilter(next);
+    if (next === 'engine') setOnlyBypass(false);
+  };
+
+  const clearFilters = () => {
+    setModuleFilter('all');
+    setOnlyBypass(false);
+  };
+
+  const isMuted = (id: CapabilityId) =>
+    (moduleFilter !== 'all' && moduleFilter !== id) ||
+    (onlyBypass && id === 'engine');
+  // The gateway tile opens the API page, so it is never pressed.
+  const isPressed = (id: CapabilityId) => moduleFilter === id;
+
+  const evidenceRows = EVIDENCE_ROWS.filter((r) => {
+    if (onlyBypass && r.id === 'engine') return false;
     if (moduleFilter === 'all') return true;
-    return r.module === moduleFilter;
+    return r.id === moduleFilter;
   });
 
   return (
-    <div className="my-6 overflow-hidden rounded-lg border border-[var(--line-structure)] bg-[var(--surface-card)] shadow-[0_6px_28px_rgba(0,0,0,0.05)]">
+    <div
+      ref={rootRef}
+      data-visible={isVisible}
+      className="topics-demo my-6 overflow-hidden rounded-lg border border-[var(--line-structure)] bg-[var(--surface-card)] shadow-[0_6px_28px_rgba(0,0,0,0.05)]"
+    >
       {/* Top window switcher matching Langfuse Topics demo toggling between Trace & Topics LIVE */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-structure)] bg-[var(--surface-chrome)] px-3.5 py-2">
         <div className="flex items-center gap-2">
@@ -260,11 +392,12 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
             SuperAIDC
           </span>
           <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-emerald-700 dark:text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span className="live-dot h-1.5 w-1.5 rounded-full" />
             LIVE
           </span>
           <span className="hidden items-center gap-1 rounded border border-[var(--line-structure)] bg-[var(--surface-card)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)] sm:inline-flex">
-            aidc-auto · V5
+            {CAPABILITY_LABELS.engine[lang]}
+            {isZh ? ' · 自动模式' : ' · auto'}
             <ChevronDown className="h-3 w-3 opacity-60" />
           </span>
         </div>
@@ -273,6 +406,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
           <button
             type="button"
             onClick={() => setHeroMode('ecosystem')}
+            aria-pressed={heroMode === 'ecosystem'}
             className={`cursor-pointer rounded px-2.5 py-1 font-medium transition-colors ${
               heroMode === 'ecosystem'
                 ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
@@ -284,6 +418,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
           <button
             type="button"
             onClick={() => setHeroMode('trace')}
+            aria-pressed={heroMode === 'trace'}
             className={`cursor-pointer rounded px-2.5 py-1 font-medium transition-colors ${
               heroMode === 'trace'
                 ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
@@ -303,26 +438,17 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
               <span className="mr-1 text-[var(--text-muted)]">
                 {isZh ? '维度' : 'Scope'}
               </span>
-              {(
-                [
-                  ['all', isZh ? '全部体系' : 'All'],
-                  ['engine', isZh ? '六层引擎' : 'L1–L6 Engine'],
-                  ['finops', 'FinOps'],
-                  ['rsi', 'RSI G0–G6'],
-                  ['memory', isZh ? '会话记忆' : 'Memory'],
-                ] as const
-              ).map(([key, label]) => (
+              {FILTER_OPTIONS.map(({ id, label }) => (
                 <button
-                  key={key}
+                  key={id}
                   type="button"
-                  onClick={() => setModuleFilter(key)}
+                  onClick={() => selectModule(id)}
+                  aria-pressed={moduleFilter === id}
                   className={`cursor-pointer rounded border px-2 py-0.5 font-medium transition-colors ${
-                    moduleFilter === key
-                      ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-900'
-                      : 'border-[var(--line-structure)] bg-[var(--surface-chrome)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    moduleFilter === id ? SELECTED_PILL : IDLE_PILL
                   }`}
                 >
-                  {label}
+                  {label[lang]}
                 </button>
               ))}
             </div>
@@ -332,6 +458,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                 <button
                   type="button"
                   onClick={() => setVisualMode('treemap')}
+                  aria-pressed={visualMode === 'treemap'}
                   className={`cursor-pointer rounded px-2 py-0.5 text-[11px] font-medium ${
                     visualMode === 'treemap'
                       ? 'bg-[var(--surface-card)] text-[var(--text-primary)] shadow-2xs'
@@ -343,6 +470,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                 <button
                   type="button"
                   onClick={() => setVisualMode('scatter')}
+                  aria-pressed={visualMode === 'scatter'}
                   className={`cursor-pointer rounded px-2 py-0.5 text-[11px] font-medium ${
                     visualMode === 'scatter'
                       ? 'bg-[var(--surface-card)] text-[var(--text-primary)] shadow-2xs'
@@ -355,6 +483,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
               <button
                 type="button"
                 onClick={() => setOnlyBypass((v) => !v)}
+                aria-pressed={onlyBypass}
                 className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-[var(--text-secondary)]"
               >
                 <span
@@ -376,167 +505,135 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
           </div>
 
           {visualMode === 'treemap' ? (
-            /* Proportional Treemap layout modeled directly after Langfuse Topics screenshot */
+            /* Proportional Treemap layout modeled directly after Langfuse Topics screenshot.
+               Tile order and spans are static; filtering only changes muted/pressed state. */
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-12">
-              {/* Primary large block: aidc-lab */}
+              {/* Primary large block: Intelligent Routing */}
               <button
                 type="button"
-                onClick={() => setModuleFilter('engine')}
-                className={`group relative flex min-h-[158px] cursor-pointer flex-col justify-between rounded border p-3 text-left transition-all sm:col-span-5 ${
-                  moduleFilter === 'engine'
-                    ? 'ring-2 ring-indigo-500'
-                    : 'hover:brightness-[0.98]'
-                } border-indigo-200 bg-indigo-50/85 dark:border-indigo-900/60 dark:bg-indigo-950/35`}
+                onClick={() => selectModule('engine')}
+                data-muted={isMuted('engine')}
+                aria-pressed={isPressed('engine')}
+                className={`${TILE_BASE} flex min-h-[158px] flex-col justify-between p-3 sm:col-span-5 ${TILE_TINT.engine}`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded bg-indigo-200/80 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-950 dark:bg-indigo-900 dark:text-indigo-100">
-                      aidc-lab · :4000
-                    </span>
-                    <span className="font-mono text-[11px] text-indigo-700 dark:text-indigo-300">
-                      L1 → L6
-                    </span>
-                  </div>
+                  <span className="rounded bg-indigo-200/80 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-950 dark:bg-indigo-900 dark:text-indigo-100">
+                    {TILE_ROLE.engine[lang]}
+                  </span>
                   <p className="mt-2 text-sm font-semibold text-[var(--text-primary)]">
-                    {isZh
-                      ? '六层路由引擎与双协议接入'
-                      : 'Six-Layer Routing Engine & Dual Ingress'}
+                    {CAPABILITY_LABELS.engine[lang]}
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                    {isZh
-                      ? '规则分类 (<20 / 20–84 / ≥85)、Fast/Slow 双车道、L5 缓存证据保留、L6 自动升级'
-                      : 'Rules v1 tiers, Fast/Slow lanes, cache preservation, L6 auto-escalation'}
+                    {TILE_DETAIL.engine[lang]}
                   </p>
                 </div>
-                <div className="flex items-end justify-between">
-                  <span className="font-mono text-lg font-bold text-indigo-900 dark:text-indigo-200">
+                <div className="flex items-end justify-between gap-2">
+                  <span className="font-mono text-lg font-bold text-[var(--text-primary)]">
                     -77%~91%
                   </span>
-                  <span className="text-[11px] text-indigo-700 dark:text-indigo-300">
-                    {isZh ? '盲评 4.60/5 · 缓存 89.3%' : '4.60/5 quality · 89.3% cache'}
+                  <span className="text-right text-[11px] text-[var(--text-secondary)]">
+                    {isZh
+                      ? '成本节约 · 盲评 4.60/5 · 缓存命中 89.3%'
+                      : 'cost savings · 4.60/5 blind quality · 89.3% cache'}
                   </span>
                 </div>
               </button>
 
-              {/* Middle block: aidc-finops + LiteLLM */}
+              {/* Middle block: Cost Intelligence + Adaptive Memory */}
               <div className="grid grid-rows-2 gap-2 sm:col-span-4">
                 <button
                   type="button"
-                  onClick={() => setModuleFilter('finops')}
-                  className={`flex cursor-pointer flex-col justify-between rounded border p-2.5 text-left transition-all ${
-                    moduleFilter === 'finops'
-                      ? 'ring-2 ring-amber-500'
-                      : 'hover:brightness-[0.98]'
-                  } border-amber-200 bg-amber-50/85 dark:border-amber-900/60 dark:bg-amber-950/30`}
+                  onClick={() => selectModule('finops')}
+                  data-muted={isMuted('finops')}
+                  aria-pressed={isPressed('finops')}
+                  className={`${TILE_BASE} flex flex-col justify-between p-2.5 ${TILE_TINT.finops}`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-semibold text-amber-900 dark:text-amber-200">
-                      aidc-finops · :8090
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">
+                      {CAPABILITY_LABELS.finops[lang]}
                     </span>
-                    <span className="font-mono text-[10px] text-amber-700 dark:text-amber-300">
-                      PG 16 · FOCUS 1.4
-                    </span>
-                  </div>
-                  <div className="mt-1 flex items-baseline justify-between">
-                    <span className="text-xs font-medium text-[var(--text-primary)]">
-                      {isZh
-                        ? '只读成本账本 · 4 口径原币对账'
-                        : 'Read-only Ledger · 4 Cost Bases'}
-                    </span>
-                    <span className="font-mono text-sm font-bold text-amber-900 dark:text-amber-200">
-                      15 mig
+                    <span className="rounded bg-amber-200/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-900 dark:bg-amber-900/70 dark:text-amber-200">
+                      {TILE_ROLE.finops[lang]}
                     </span>
                   </div>
+                  <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
+                    {TILE_DETAIL.finops[lang]}
+                  </p>
                 </button>
 
                 <button
                   type="button"
-                  onClick={() => setModuleFilter('memory')}
-                  className={`flex cursor-pointer flex-col justify-between rounded border p-2.5 text-left transition-all ${
-                    moduleFilter === 'memory'
-                      ? 'ring-2 ring-sky-500'
-                      : 'hover:brightness-[0.98]'
-                  } border-sky-200 bg-sky-50/85 dark:border-sky-900/60 dark:bg-sky-950/30`}
+                  onClick={() => selectModule('memory')}
+                  data-muted={isMuted('memory')}
+                  aria-pressed={isPressed('memory')}
+                  className={`${TILE_BASE} flex flex-col justify-between p-2.5 ${TILE_TINT.memory}`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-semibold text-sky-900 dark:text-sky-200">
-                      session-memory-poc
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">
+                      {CAPABILITY_LABELS.memory[lang]}
                     </span>
-                    <span className="font-mono text-[10px] text-sky-700 dark:text-sky-300">
-                      MCP 2025-06-18
-                    </span>
-                  </div>
-                  <div className="mt-1 flex items-baseline justify-between">
-                    <span className="text-xs font-medium text-[var(--text-primary)]">
-                      {isZh
-                        ? 'claude-mem + Mem0 + Git 校验检查点'
-                        : 'Dual-Track + Git Checkpoints'}
-                    </span>
-                    <span className="font-mono text-sm font-bold text-sky-900 dark:text-sky-200">
-                      6-round
+                    <span className="rounded bg-sky-200/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-sky-900 dark:bg-sky-900/70 dark:text-sky-200">
+                      {TILE_ROLE.memory[lang]}
                     </span>
                   </div>
+                  <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
+                    {TILE_DETAIL.memory[lang]}
+                  </p>
                 </button>
               </div>
 
-              {/* Right column: aidc-rsi-poc + LiteLLM :4100 */}
+              {/* Right column: Policy Lab + Model Gateway */}
               <div className="grid grid-rows-2 gap-2 sm:col-span-3">
                 <button
                   type="button"
-                  onClick={() => setModuleFilter('rsi')}
-                  className={`flex cursor-pointer flex-col justify-between rounded border p-2.5 text-left transition-all ${
-                    moduleFilter === 'rsi'
-                      ? 'ring-2 ring-emerald-500'
-                      : 'hover:brightness-[0.98]'
-                  } border-emerald-200 bg-emerald-50/85 dark:border-emerald-900/60 dark:bg-emerald-950/30`}
+                  onClick={() => selectModule('rsi')}
+                  data-muted={isMuted('rsi')}
+                  aria-pressed={isPressed('rsi')}
+                  className={`${TILE_BASE} flex flex-col justify-between p-2.5 ${TILE_TINT.rsi}`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-semibold text-emerald-900 dark:text-emerald-200">
-                      aidc-rsi-poc
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">
+                      {CAPABILITY_LABELS.rsi[lang]}
                     </span>
-                    <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-300">
-                      G0–G6
-                    </span>
-                  </div>
-                  <div className="mt-1 flex items-baseline justify-between">
-                    <span className="text-xs font-medium text-[var(--text-primary)]">
-                      {isZh ? '外环门控演进' : 'RSI Outer Loop'}
-                    </span>
-                    <span className="font-mono text-sm font-bold text-emerald-900 dark:text-emerald-200">
-                      24 pairs
+                    <span className="rounded bg-emerald-200/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-900 dark:bg-emerald-900/70 dark:text-emerald-200">
+                      {TILE_ROLE.rsi[lang]}
                     </span>
                   </div>
+                  <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
+                    {TILE_DETAIL.rsi[lang]}
+                  </p>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onNavigatePage('api')}
-                  className="flex cursor-pointer flex-col justify-between rounded border border-zinc-300 bg-zinc-100/90 p-2.5 text-left transition-all hover:brightness-[0.98] dark:border-zinc-700 dark:bg-zinc-800/70"
+                  data-muted={isMuted('gateway')}
+                  aria-pressed={isPressed('gateway')}
+                  className={`${TILE_BASE} flex flex-col justify-between p-2.5 ${TILE_TINT.gateway}`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-semibold text-[var(--text-primary)]">
-                      LiteLLM · :4100
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">
+                      {CAPABILITY_LABELS.gateway[lang]}
                     </span>
-                    <ShieldCheck className="h-3.5 w-3.5 text-zinc-500" />
-                  </div>
-                  <div className="mt-1">
-                    <span className="text-[11px] leading-snug text-[var(--text-secondary)]">
-                      {isZh
-                        ? '纯模型网关（严禁下沉路由/RSI）'
-                        : 'Pure gateway (HARD redline)'}
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--text-muted)]">
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      API →
                     </span>
                   </div>
+                  <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
+                    {TILE_DETAIL.gateway[lang]}
+                  </p>
                 </button>
               </div>
             </div>
           ) : (
-            /* Scatter Plot View: Cost vs Quality across tiers (P4–P11 verified data) */
+            /* Scatter Plot View: Cost vs Quality across routing modes */
             <div className="rounded border border-[var(--line-structure)] bg-[var(--surface-bg)] p-3">
               <div className="mb-2 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
                 <span>
                   {isZh
-                    ? '成本节约 vs 盲评质量散点分布（12 项任务双盲评 · P8–P11 Agentic 基准）'
-                    : 'Cost Savings vs Blind Quality Scatter (12-task blind review · P8–P11 benchmarks)'}
+                    ? '成本节约 vs 盲评质量散点分布（12 项任务双盲评）'
+                    : 'Cost Savings vs Blind Quality Scatter (12-task double-blind review)'}
                 </span>
                 <span className="font-mono">x: cost · y: quality (0–5)</span>
               </div>
@@ -571,7 +668,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                   {isZh ? '全量 Plan (19.6x)' : 'All-plan (19.6x)'}
                 </text>
 
-                {/* aidc-auto sweet spot */}
+                {/* Intelligent Routing sweet spot */}
                 <circle
                   cx="128"
                   cy="36"
@@ -587,12 +684,10 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                   fontSize="11.5"
                   fontWeight="600"
                 >
-                  aidc-auto (4.60 / -77%..91%)
+                  {CAPABILITY_LABELS.engine[lang]} (4.60 / -77%..91%)
                 </text>
                 <text x="146" y="48" fill="var(--text-muted)" fontSize="10">
-                  {isZh
-                    ? 'P11 30-turn 全通 · 89.3% 缓存命中'
-                    : 'P11 30-turn pass · 89.3% cache'}
+                  {isZh ? '30-turn 全通 · 89.3% 缓存命中' : '30-turn pass · 89.3% cache'}
                 </text>
 
                 {/* all-work */}
@@ -630,43 +725,65 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
 
           {/* Bottom evidence summary table matching Langfuse's trace list below treemap */}
           <div className="mt-3 overflow-hidden rounded border border-[var(--line-structure)]">
-            <div className="flex items-center justify-between border-b border-[var(--line-structure)] bg-[var(--surface-chrome)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--line-structure)] bg-[var(--surface-chrome)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-muted)]">
               <span>
                 {isZh
-                  ? '组织模块与实时验证摘要（点击查看详情页）'
-                  : 'SuperAIDC Repository & Evidence Summary (click to inspect)'}
+                  ? '能力与验证摘要（点击查看详情页）'
+                  : 'Capability & Evidence Summary (click to inspect)'}
               </span>
-              <span className="font-mono">superaidc · 5 repos</span>
+              <span className="font-mono">
+                {evidenceRows.length} / {EVIDENCE_ROWS.length}
+              </span>
             </div>
             <div className="divide-y divide-[var(--line-structure)] text-xs">
-              {evidenceRows.map((row) => (
-                <button
-                  key={row.repo}
-                  type="button"
-                  onClick={() => onNavigatePage(row.targetPage)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left transition-colors hover:bg-[var(--surface-chrome)]/60"
+              {evidenceRows.length === 0 ? (
+                <div
+                  role="status"
+                  className="flex flex-wrap items-center justify-between gap-2 px-3 py-3 text-[var(--text-secondary)]"
                 >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono font-semibold text-[var(--text-primary)]">
-                        {row.repo}
-                      </span>
-                      <span className="rounded bg-[var(--surface-chrome)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
-                        {row.trace}
-                      </span>
+                  <span>
+                    {isZh
+                      ? `当前筛选下没有匹配的能力：${CAPABILITY_LABELS.engine.zh}属于主链路，会被“仅看旁路”隐藏。`
+                      : `No capability matches these filters: ${CAPABILITY_LABELS.engine.en} is the primary path, so “Bypass only” hides it.`}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={clearFilters}
+                    className={`cursor-pointer rounded border px-2 py-0.5 font-medium transition-colors ${IDLE_PILL}`}
+                  >
+                    {isZh ? '清除筛选' : 'Clear filters'}
+                  </button>
+                </div>
+              ) : (
+                evidenceRows.map((row) => (
+                  <button
+                    key={row.id}
+                    type="button"
+                    onClick={() => onNavigatePage(row.targetPage)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left transition-colors hover:bg-[var(--surface-chrome)]/60"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-semibold text-[var(--text-primary)]">
+                          {CAPABILITY_LABELS[row.id][lang]}
+                        </span>
+                        <span className="rounded bg-[var(--surface-chrome)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+                          {row.tag[lang]}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-[12px] leading-relaxed text-[var(--text-secondary)]">
+                        {row.summary[lang]}
+                      </p>
                     </div>
-                    <p className="mt-0.5 truncate text-[12px] text-[var(--text-secondary)]">
-                      {row.summary}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <span className="font-mono text-[11px] text-[var(--text-muted)]">
-                      {row.metric}
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />
-                  </div>
-                </button>
-              ))}
+                    <div className="flex shrink-0 items-center gap-2">
+                      <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                        {row.metric}
+                      </span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                    </div>
+                  </button>
+                ))
+              )}
             </div>
           </div>
         </div>
@@ -683,10 +800,9 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                 key={s.id}
                 type="button"
                 onClick={() => setSelectedScenarioId(s.id)}
+                aria-pressed={selectedScenarioId === s.id}
                 className={`cursor-pointer rounded border px-2 py-0.5 font-mono text-[11px] transition-colors ${
-                  selectedScenarioId === s.id
-                    ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-900'
-                    : 'border-[var(--line-structure)] bg-[var(--surface-chrome)] text-[var(--text-secondary)]'
+                  selectedScenarioId === s.id ? SELECTED_PILL : IDLE_PILL
                 }`}
               >
                 {s.name}
@@ -707,7 +823,9 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                 </div>
                 <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11.5px] text-[var(--text-muted)]">
                   <span>{scenario.timestamp}</span>
-                  <span>engine: {scenario.pipelineMs}</span>
+                  <span>
+                    {isZh ? '决策' : 'decision'}: {scenario.pipelineMs}
+                  </span>
                   <span>e2e: {scenario.latency}</span>
                   <span className="underline decoration-dotted">
                     {scenario.cost}
@@ -722,6 +840,29 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
               </span>
             </div>
 
+            {/* Request journey: keyed by scenario so each selection plays one short sequence */}
+            <ol
+              key={scenario.id}
+              className="trace-journey mt-3.5"
+              aria-label={isZh ? '请求处理路径' : 'Request journey'}
+            >
+              {TRACE_JOURNEY.map((step, index) => (
+                <li
+                  key={step.label.en}
+                  style={{ '--trace-index': index } as React.CSSProperties}
+                >
+                  <span className="trace-step-dot" aria-hidden="true" />
+                  <span className="trace-step-label">{step.label[lang]}</span>
+                  <span
+                    className={`trace-step-detail ${step.mono ? 'font-mono' : ''}`}
+                    title={step.detail(scenario, lang)}
+                  >
+                    {step.detail(scenario, lang)}
+                  </span>
+                </li>
+              ))}
+            </ol>
+
             {/* Subtabs matching Preview | Metadata | Scores | Log View + Formatted | Raw */}
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-structure)] pb-2 text-xs">
               <div className="flex items-center gap-4">
@@ -729,7 +870,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                   [
                     ['preview', isZh ? '预览 Preview' : 'Preview'],
                     ['layers', isZh ? '六层决策 L1–L6' : 'L1–L6 Pipeline'],
-                    ['archive', isZh ? '归档 Archive p4-1' : 'Archive p4-1'],
+                    ['archive', isZh ? '归档 Archive' : 'Archive'],
                     ['cost', isZh ? '质量与门控' : 'Gate & Quality'],
                   ] as const
                 ).map(([tId, label]) => (
@@ -737,6 +878,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                     key={tId}
                     type="button"
                     onClick={() => setTraceTab(tId)}
+                    aria-pressed={traceTab === tId}
                     className={`cursor-pointer border-b-2 pb-1 font-medium transition-colors ${
                       traceTab === tId
                         ? 'border-[var(--text-primary)] text-[var(--text-primary)]'
@@ -751,6 +893,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                 <button
                   type="button"
                   onClick={() => setFormatMode('formatted')}
+                  aria-pressed={formatMode === 'formatted'}
                   className={`cursor-pointer rounded px-2 py-0.5 ${
                     formatMode === 'formatted'
                       ? 'bg-[var(--surface-card)] font-medium text-[var(--text-primary)]'
@@ -762,6 +905,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
                 <button
                   type="button"
                   onClick={() => setFormatMode('raw')}
+                  aria-pressed={formatMode === 'raw'}
                   className={`cursor-pointer rounded px-2 py-0.5 ${
                     formatMode === 'raw'
                       ? 'bg-[var(--surface-card)] font-medium text-[var(--text-primary)]'
@@ -773,79 +917,90 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
               </div>
             </div>
 
-            {formatMode === 'raw' ? (
-              <pre className="mt-3 overflow-x-auto rounded border border-[var(--line-structure)] bg-[var(--surface-card)] p-3 text-[12px] leading-relaxed text-[var(--text-primary)]">
-                <code>{scenario.rawPayload}</code>
-              </pre>
-            ) : traceTab === 'preview' ? (
-              <div className="mt-3 space-y-3 text-xs">
-                <div>
-                  <div className="mb-1 font-semibold text-[var(--text-secondary)]">
-                    Input ⌄
+            {/* Keyed wrapper: a short opacity fade on every tab or format switch */}
+            <div
+              key={formatMode === 'raw' ? 'raw' : traceTab}
+              className="trace-panel"
+            >
+              {formatMode === 'raw' ? (
+                <pre className="mt-3 overflow-x-auto rounded border border-[var(--line-structure)] bg-[var(--surface-card)] p-3 text-[12px] leading-relaxed text-[var(--text-primary)]">
+                  <code>{scenario.rawPayload}</code>
+                </pre>
+              ) : traceTab === 'preview' ? (
+                <div className="mt-3 space-y-3 text-xs">
+                  <div>
+                    <div className="mb-1 font-semibold text-[var(--text-secondary)]">
+                      Input ⌄
+                    </div>
+                    <div className="rounded border border-[var(--line-structure)] bg-[var(--surface-card)] px-3 py-2 text-[13px] text-[var(--text-primary)]">
+                      {scenario.input[lang]}
+                    </div>
                   </div>
-                  <div className="rounded border border-[var(--line-structure)] bg-[var(--surface-card)] px-3 py-2 text-[13px] text-[var(--text-primary)]">
-                    {scenario.input[lang]}
+                  <div>
+                    <div className="mb-1 font-semibold text-[var(--text-secondary)]">
+                      Output ⌄
+                    </div>
+                    <div className="rounded border border-[var(--line-structure)] bg-[var(--surface-card)] px-3 py-2 text-[13px] leading-relaxed text-[var(--text-primary)]">
+                      {scenario.output[lang]}
+                    </div>
                   </div>
                 </div>
-                <div>
-                  <div className="mb-1 font-semibold text-[var(--text-secondary)]">
-                    Output ⌄
-                  </div>
-                  <div className="rounded border border-[var(--line-structure)] bg-[var(--surface-card)] px-3 py-2 text-[13px] leading-relaxed text-[var(--text-primary)]">
-                    {scenario.output[lang]}
-                  </div>
+              ) : traceTab === 'layers' ? (
+                <div className="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+                  {[
+                    ['L1 Features', 'dual-protocol normalized · hint headers'],
+                    [
+                      'L2 Classifier',
+                      `score=${scenario.score} → ${scenario.tier} (${scenario.alias})`,
+                    ],
+                    ['L3 Cache', 'warm prefix + cache_control preserved'],
+                    ['L4 Dual-Lane', scenario.lane],
+                    ['L5 Context', 'quantify + preserve 30k+ prompt cache'],
+                    ['L6 Return Gate', scenario.gateAction],
+                  ].map(([k, v]) => (
+                    <div
+                      key={k}
+                      className="rounded border border-[var(--line-structure)] bg-[var(--surface-card)] px-3 py-2"
+                    >
+                      <div className="font-mono font-semibold text-[var(--text-primary)]">
+                        {k}
+                      </div>
+                      <div className="mt-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
+                        {v}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </div>
-            ) : traceTab === 'layers' ? (
-              <div className="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
-                {[
-                  ['L1 Features', 'dual-protocol normalized · hint headers'],
-                  [
-                    'L2 Classifier',
-                    `score=${scenario.score} → ${scenario.tier} (${scenario.alias})`,
-                  ],
-                  ['L3 Cache', 'warm prefix + cache_control preserved'],
-                  ['L4 Dual-Lane', scenario.lane],
-                  ['L5 Context', 'quantify + preserve 30k+ prompt cache'],
-                  ['L6 Return Gate', scenario.gateAction],
-                ].map(([k, v]) => (
-                  <div
-                    key={k}
-                    className="rounded border border-[var(--line-structure)] bg-[var(--surface-card)] px-3 py-2"
+              ) : traceTab === 'archive' ? (
+                <pre className="mt-3 overflow-x-auto rounded border border-[var(--line-structure)] bg-[var(--surface-card)] p-3 text-[11.5px] leading-relaxed text-[var(--text-primary)]">
+                  <code>{scenario.archiveJson}</code>
+                </pre>
+              ) : (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded border border-[var(--line-structure)] bg-[var(--surface-card)] p-3 text-xs">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-1.5 font-mono font-semibold text-[var(--text-primary)]">
+                      <Terminal className="h-3.5 w-3.5" />
+                      <span>Upstream: {scenario.upstream}</span>
+                    </div>
+                    <div className="font-mono text-[var(--text-secondary)]">
+                      Gate: {scenario.gateAction} ·{' '}
+                      {isZh
+                        ? '归档：JSONL 追加写入，每次尝试独立记录'
+                        : 'Archive: append-only JSONL, one record per attempt'}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigatePage('engine')}
+                    className="cursor-pointer rounded border border-[var(--line-structure)] bg-[var(--surface-chrome)] px-2.5 py-1 font-medium text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]"
                   >
-                    <div className="font-mono font-semibold text-[var(--text-primary)]">
-                      {k}
-                    </div>
-                    <div className="mt-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
-                      {v}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : traceTab === 'archive' ? (
-              <pre className="mt-3 overflow-x-auto rounded border border-[var(--line-structure)] bg-[var(--surface-card)] p-3 text-[11.5px] leading-relaxed text-[var(--text-primary)]">
-                <code>{scenario.archiveJson}</code>
-              </pre>
-            ) : (
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded border border-[var(--line-structure)] bg-[var(--surface-card)] p-3 text-xs">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-1.5 font-mono font-semibold text-[var(--text-primary)]">
-                    <Terminal className="h-3.5 w-3.5" />
-                    <span>Upstream: {scenario.upstream}</span>
-                  </div>
-                  <div className="font-mono text-[var(--text-secondary)]">
-                    Gate: {scenario.gateAction} · Archive: /data/archive/2026-11-26.jsonl
-                  </div>
+                    {isZh
+                      ? `查看${CAPABILITY_LABELS.engine.zh}详述 →`
+                      : `Open ${CAPABILITY_LABELS.engine.en} Docs →`}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onNavigatePage('engine')}
-                  className="cursor-pointer rounded border border-[var(--line-structure)] bg-[var(--surface-chrome)] px-2.5 py-1 font-medium text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]"
-                >
-                  {isZh ? '查看六层引擎详述 →' : 'Open Engine Docs →'}
-                </button>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
       )}

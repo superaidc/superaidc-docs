@@ -9,6 +9,7 @@ import {
 } from './components/DocsChrome';
 import { PageViews } from './components/PageViews';
 import { PAGE_TOC, buildPageMarkdown } from './data/content';
+import { copyText } from './lib/clipboard';
 import type { Lang, PageId } from './types';
 
 export const App: React.FC = () => {
@@ -38,53 +39,61 @@ export const App: React.FC = () => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme]);
 
+  // Every programmatic scroll uses `behavior: 'auto'` so the CSS `scroll-behavior`
+  // rules govern the actual scroll (html: smooth; reduced motion: auto). An
+  // explicit 'smooth' would override the reduced-motion preference.
   const navigatePage = useCallback((page: PageId, anchor?: string) => {
     setActivePage(page);
     setActiveAnchor(anchor);
     if (anchor) {
       setTimeout(() => {
         const el = document.getElementById(anchor);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
       }, 60);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
       setActiveTocId('hero');
     }
   }, []);
 
-  // Scroll-spy for Right TOC
+  // Scroll-spy for Right TOC: at most one layout read per animation frame
   useEffect(() => {
-    const tocItems = PAGE_TOC[activePage];
-    const handleScroll = () => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const tocItems = PAGE_TOC[activePage];
       let current = tocItems[0]?.id ?? 'hero';
       for (const item of tocItems) {
-        const el = document.getElementById(item.id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 165) {
-            current = item.id;
-          }
-        }
+        const element = document.getElementById(item.id);
+        if (element && element.getBoundingClientRect().top <= 165) current = item.id;
       }
       setActiveTocId(current);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, [activePage]);
 
-  // Global keyboard shortcuts matching Langfuse Docs (⌘K, L, A, Q, G, ESC)
+  // Global keyboard shortcuts matching Langfuse Docs (⌘K, L, A, Q, G). Escape is
+  // not handled here: each overlay (search, ask, mobile drawer) closes itself via
+  // its own focus-trap Escape handler, so an App-level duplicate is unnecessary.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setSearchOpen((v) => !v);
-        return;
-      }
-      if (e.key === 'Escape') {
-        setSearchOpen(false);
-        setAskOpen(false);
-        setMobileNavOpen(false);
+        if (searchOpen) {
+          setSearchOpen(false);
+        } else {
+          setAskOpen(false);
+          setMobileNavOpen(false);
+          setSearchOpen(true);
+        }
         return;
       }
 
@@ -101,6 +110,8 @@ export const App: React.FC = () => {
         setLang((prev) => (prev === 'zh' ? 'en' : 'zh'));
       } else if (key === 'a') {
         e.preventDefault();
+        setSearchOpen(false);
+        setMobileNavOpen(false);
         setAskInitialQ(undefined);
         setAskOpen(true);
       } else if (key === 'q') {
@@ -111,12 +122,10 @@ export const App: React.FC = () => {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [navigatePage]);
+  }, [navigatePage, searchOpen]);
 
-  const handleCopyMarkdown = () => {
-    const md = buildPageMarkdown(activePage, lang);
-    navigator.clipboard?.writeText(md);
-  };
+  const handleCopyMarkdown = (): Promise<boolean> =>
+    copyText(buildPageMarkdown(activePage, lang));
 
   return (
     <div className="min-h-screen bg-[var(--surface-bg)] text-[var(--text-primary)]">
@@ -143,6 +152,7 @@ export const App: React.FC = () => {
 
         <main className="docs-grid-bg min-w-0 flex-1">
           <PageViews
+            key={activePage}
             lang={lang}
             pageId={activePage}
             onNavigatePage={navigatePage}
@@ -160,7 +170,7 @@ export const App: React.FC = () => {
           activeTocId={activeTocId}
           onJumpSection={(id) => {
             const el = document.getElementById(id);
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
           }}
           onOpenAsk={() => {
             setAskInitialQ(undefined);

@@ -1,5 +1,12 @@
-import React, { useState } from 'react';
-import { AlertTriangle, Check, ChevronDown, Copy, Info } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  AlertCircle,
+  AlertTriangle,
+  Check,
+  ChevronDown,
+  Copy,
+  Info,
+} from 'lucide-react';
 import type { Lang } from '../types';
 
 export const GitHubIcon: React.FC<{ className?: string }> = ({
@@ -25,8 +32,13 @@ interface CornerBoxProps {
   hatched?: boolean;
 }
 
+/* Corner accents follow the panel radius; each sits 1px outside the border. */
+const CORNER_BASE =
+  'pointer-events-none absolute h-3 w-3 border-[var(--corner-color)]';
+
 /**
- * Signature Langfuse 90-degree L-shaped corner bracket frame.
+ * Signature Langfuse corner-bracket frame: an L-shaped accent on every corner
+ * of a rounded major panel.
  */
 export const CornerBox: React.FC<CornerBoxProps> = ({
   children,
@@ -35,25 +47,25 @@ export const CornerBox: React.FC<CornerBoxProps> = ({
 }) => {
   return (
     <div
-      className={`relative border border-[var(--line-structure)] ${
+      className={`relative rounded-[var(--radius-panel)] border border-[var(--line-structure)] ${
         hatched ? 'bg-hatched' : ''
       } ${className}`}
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-px -left-px h-2 w-2 border-t-[1.5px] border-l-[1.5px] border-[var(--corner-color)]"
+        className={`${CORNER_BASE} -top-px -left-px rounded-tl-[var(--radius-panel)] border-t-[1.5px] border-l-[1.5px]`}
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-px -right-px h-2 w-2 border-t-[1.5px] border-r-[1.5px] border-[var(--corner-color)]"
+        className={`${CORNER_BASE} -top-px -right-px rounded-tr-[var(--radius-panel)] border-t-[1.5px] border-r-[1.5px]`}
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-px -left-px h-2 w-2 border-b-[1.5px] border-l-[1.5px] border-[var(--corner-color)]"
+        className={`${CORNER_BASE} -bottom-px -left-px rounded-bl-[var(--radius-panel)] border-b-[1.5px] border-l-[1.5px]`}
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-px -right-px h-2 w-2 border-b-[1.5px] border-r-[1.5px] border-[var(--corner-color)]"
+        className={`${CORNER_BASE} -bottom-px -right-px rounded-br-[var(--radius-panel)] border-b-[1.5px] border-r-[1.5px]`}
       />
       {children}
     </div>
@@ -67,7 +79,7 @@ interface CalloutProps {
 }
 
 /**
- * Hatched & corner-bracketed Warning / Info callout matching Langfuse Docs.
+ * Hatched & corner-accented Warning / Info callout matching Langfuse Docs.
  */
 export const Callout: React.FC<CalloutProps> = ({
   variant,
@@ -93,82 +105,138 @@ export const Callout: React.FC<CalloutProps> = ({
   );
 };
 
+/** Copy feedback is only shown after the clipboard call has resolved. */
+type CopyState = 'idle' | 'copied' | 'error';
+
+const FEEDBACK_RESET_MS = 1800;
+
 interface CopyPageButtonProps {
   lang: Lang;
-  onCopyMarkdown: () => void;
-  onJumpRepoMap: () => void;
+  onCopyMarkdown: () => Promise<boolean>;
+  onOpenContracts: () => void;
 }
 
 export const CopyPageButton: React.FC<CopyPageButtonProps> = ({
   lang,
   onCopyMarkdown,
-  onJumpRepoMap,
+  onOpenContracts,
 }) => {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<CopyState>('idle');
   const [open, setOpen] = useState(false);
+  const timerRef = useRef<number | null>(null);
+  const requestRef = useRef(0);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  // The primary Copy-page button receives focus after a dropdown action, because
+  // the focused menu item unmounts and would otherwise leave focus on <body>.
+  const copyButtonRef = useRef<HTMLButtonElement>(null);
 
-  const handleCopy = () => {
-    onCopyMarkdown();
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+  // A new copy supersedes the previous timer; unmount drops pending results.
+  useEffect(
+    () => () => {
+      requestRef.current += 1;
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    },
+    [],
+  );
+
+  const handleCopy = async () => {
+    const requestId = ++requestRef.current;
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    setCopyState('idle');
+    const ok = await onCopyMarkdown();
+    if (requestId !== requestRef.current) return;
+    setCopyState(ok ? 'copied' : 'error');
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setCopyState('idle');
+    }, FEEDBACK_RESET_MS);
   };
 
   return (
-    <div className="relative inline-flex items-center">
-      <div className="inline-flex overflow-hidden rounded-md border border-[var(--line-structure)] bg-[var(--surface-card)] shadow-2xs">
+    <div
+      className="relative inline-flex items-center"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && open) {
+          e.stopPropagation();
+          setOpen(false);
+          triggerRef.current?.focus();
+        }
+      }}
+    >
+      <div className="inline-flex overflow-hidden rounded-[var(--radius-control)] border border-[var(--line-structure)] bg-[var(--surface-card)] shadow-2xs">
         <button
+          ref={copyButtonRef}
           type="button"
           onClick={handleCopy}
-          className="inline-flex cursor-pointer items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-chrome)] hover:text-[var(--text-primary)]"
+          className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-chrome)] hover:text-[var(--text-primary)]"
         >
-          {copied ? (
-            <Check className="h-3.5 w-3.5 text-emerald-600" />
+          {copyState === 'copied' ? (
+            <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+          ) : copyState === 'error' ? (
+            <AlertCircle className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
           ) : (
             <Copy className="h-3.5 w-3.5" />
           )}
-          <span>
-            {copied
+          <span role="status">
+            {copyState === 'copied'
               ? lang === 'zh'
                 ? '已复制'
                 : 'Copied'
-              : lang === 'zh'
-                ? '复制页面'
-                : 'Copy page'}
+              : copyState === 'error'
+                ? lang === 'zh'
+                  ? '复制失败'
+                  : 'Copy failed'
+                : lang === 'zh'
+                  ? '复制页面'
+                  : 'Copy page'}
           </span>
         </button>
         <button
+          ref={triggerRef}
           type="button"
-          aria-label="More copy options"
+          aria-label={lang === 'zh' ? '更多复制选项' : 'More copy options'}
+          aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="cursor-pointer border-l border-[var(--line-structure)] px-1.5 py-1 text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-chrome)] hover:text-[var(--text-primary)]"
+          className="min-h-8 cursor-pointer border-l border-[var(--line-structure)] px-1.5 py-1 text-[var(--text-muted)] transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-chrome)] hover:text-[var(--text-primary)]"
         >
           <ChevronDown className="h-3.5 w-3.5" />
         </button>
       </div>
+      {/* Not a full ARIA menu pattern (no roving focus / arrow keys), so no menu
+          roles are advertised; it behaves as an expanded toggle with buttons. */}
       {open && (
         <div
           onMouseLeave={() => setOpen(false)}
-          className="absolute top-full right-0 z-30 mt-1.5 w-48 rounded-md border border-[var(--line-structure)] bg-[var(--surface-card)] p-1 shadow-lg"
+          className="absolute top-full right-0 z-30 mt-1.5 w-56 rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)] p-1 shadow-lg"
         >
           <button
             type="button"
             onClick={() => {
-              handleCopy();
               setOpen(false);
+              // Focus moves synchronously while the menu item is still mounted;
+              // React then removes the dropdown and focus stays on the Copy button.
+              copyButtonRef.current?.focus();
+              handleCopy();
             }}
-            className="flex w-full cursor-pointer items-center rounded px-2.5 py-1.5 text-left text-xs text-[var(--text-secondary)] hover:bg-[var(--surface-chrome)] hover:text-[var(--text-primary)]"
+            className="flex min-h-8 w-full cursor-pointer items-center rounded-[var(--radius-control)] px-2.5 py-1.5 text-left text-xs text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-chrome)] hover:text-[var(--text-primary)]"
           >
             {lang === 'zh' ? '复制为 Markdown' : 'Copy as Markdown'}
           </button>
           <button
             type="button"
             onClick={() => {
-              onJumpRepoMap();
+              onOpenContracts();
               setOpen(false);
             }}
-            className="flex w-full cursor-pointer items-center rounded px-2.5 py-1.5 text-left text-xs text-[var(--text-secondary)] hover:bg-[var(--surface-chrome)] hover:text-[var(--text-primary)]"
+            className="flex min-h-8 w-full cursor-pointer items-center rounded-[var(--radius-control)] px-2.5 py-1.5 text-left text-xs text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-chrome)] hover:text-[var(--text-primary)]"
           >
-            {lang === 'zh' ? '查看组织仓库与红线' : 'View Org Repo Map & Redlines'}
+            {lang === 'zh' ? '查看平台规范' : 'View platform contracts'}
           </button>
         </div>
       )}
@@ -195,7 +263,8 @@ export const CornerTable: React.FC<CornerTableProps> = ({
             {headers.map((head, idx) => (
               <th
                 key={idx}
-                className="px-4 py-2.5 font-semibold text-[var(--text-primary)]"
+                scope="col"
+                className="px-4 py-3 font-semibold text-[var(--text-primary)]"
               >
                 {head}
               </th>
@@ -206,12 +275,12 @@ export const CornerTable: React.FC<CornerTableProps> = ({
           {rows.map((row, rIdx) => (
             <tr
               key={rIdx}
-              className="transition-colors hover:bg-[var(--surface-chrome)]/45"
+              className="transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-chrome)]/55"
             >
               {row.map((cell, cIdx) => (
                 <td
                   key={cIdx}
-                  className={`px-4 py-2.5 align-top leading-relaxed ${
+                  className={`px-4 py-3 align-top leading-relaxed ${
                     cIdx === 0
                       ? 'font-medium text-[var(--text-primary)] whitespace-nowrap'
                       : 'text-[var(--text-secondary)]'
