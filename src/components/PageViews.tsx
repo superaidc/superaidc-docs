@@ -444,7 +444,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
               rows={[
                 [
                   isZh ? '列表价成本节约' : 'List-Price Savings',
-                  <span className="font-mono font-semibold">77% – 91%</span>,
+                  <span className="font-mono font-semibold">77%–91%</span>,
                   isZh
                     ? '3 天 52 请求快照降本 90.8%；11 次真实 claude-cli 请求降本 93.4%（对比全量 aidc-plan）。'
                     : '90.8% cheaper on 3-day 52-req snapshot; 93.4% cheaper across 11 real claude-cli runs vs all-plan.',
@@ -849,7 +849,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
               onClick={() => setHelpfulVote('good')}
               className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[var(--radius-control)] border px-2.5 py-1 text-xs font-medium transition-colors duration-[var(--motion-fast)] ${
                 helpfulVote === 'good'
-                  ? 'border-[var(--status-success)] bg-[var(--status-success)]/15 text-[var(--status-success)]'
+                  ? 'border-[var(--status-success)] bg-[var(--status-success)]/15 text-[var(--status-success-text)]'
                   : 'border-[var(--line-structure)] bg-[var(--surface-card)] text-[var(--text-secondary)] secondary-control'
               }`}
             >
@@ -936,7 +936,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
               target="_blank"
               rel="noreferrer"
               aria-label="superaidc GitHub"
-              className="hover:text-[var(--text-primary)]"
+              className="inline-flex min-h-8 items-center hover:text-[var(--text-primary)]"
             >
               <GitHubIcon className="h-4 w-4" />
             </a>
@@ -947,9 +947,9 @@ export const PageViews: React.FC<PageViewsProps> = ({
 
           <div className="grid grid-cols-2 gap-6 px-6 py-7 text-[13px] sm:grid-cols-4">
             <div>
-              <h5 className="mb-2.5 text-xs font-semibold text-[var(--text-muted)]">
+              <h3 className="mb-2.5 text-xs font-semibold text-[var(--text-muted)]">
                 {isZh ? '核心产品' : 'Core Systems'}
-              </h5>
+              </h3>
               <ul className="space-y-2 text-[var(--text-secondary)]">
                 <li>
                   <button
@@ -991,9 +991,9 @@ export const PageViews: React.FC<PageViewsProps> = ({
             </div>
 
             <div>
-              <h5 className="mb-2.5 text-xs font-semibold text-[var(--text-muted)]">
+              <h3 className="mb-2.5 text-xs font-semibold text-[var(--text-muted)]">
                 {isZh ? '工程规范' : 'Architecture'}
-              </h5>
+              </h3>
               <ul className="space-y-2 text-[var(--text-secondary)]">
                 <li>
                   <button
@@ -1026,9 +1026,9 @@ export const PageViews: React.FC<PageViewsProps> = ({
             </div>
 
             <div>
-              <h5 className="mb-2.5 text-xs font-semibold text-[var(--text-muted)]">
+              <h3 className="mb-2.5 text-xs font-semibold text-[var(--text-muted)]">
                 {isZh ? '验证基线' : 'Verification'}
-              </h5>
+              </h3>
               <ul className="space-y-2 text-[var(--text-secondary)]">
                 <li>
                   <button
@@ -1061,16 +1061,16 @@ export const PageViews: React.FC<PageViewsProps> = ({
             </div>
 
             <div>
-              <h5 className="mb-2.5 text-xs font-semibold text-[var(--text-muted)]">
+              <h3 className="mb-2.5 text-xs font-semibold text-[var(--text-muted)]">
                 {isZh ? '组织信息' : 'Organization'}
-              </h5>
+              </h3>
               <ul className="space-y-2 text-[var(--text-secondary)]">
                 <li>
                   <a
                     href="https://github.com/superaidc"
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-[var(--text-primary)]"
+                    className="inline-flex min-h-8 items-center hover:text-[var(--text-primary)]"
                   >
                     superaidc
                   </a>
@@ -1080,7 +1080,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
                     href="https://github.com/kabishou11"
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-[var(--text-primary)]"
+                    className="inline-flex min-h-8 items-center hover:text-[var(--text-primary)]"
                   >
                     kabishou11 (Zhu Lei)
                   </a>
@@ -1090,7 +1090,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
                     href="https://github.com/superaidc/.github"
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-[var(--text-primary)]"
+                    className="inline-flex min-h-8 items-center hover:text-[var(--text-primary)]"
                   >
                     {isZh ? '组织治理规范' : 'Org governance'}
                   </a>

@@ -84,7 +84,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             />
           </g>
           <text x="38" y="74" fill="var(--text-primary)" fontSize="13" fontWeight="600">
-            {isZh ? '双协议客户端接入' : 'Dual-Protocol Ingress'}
+            {isZh ? '双协议客户端接入' : 'Dual-Protocol API'}
           </text>
           <text x="38" y="96" fill="var(--text-secondary)" fontSize="12">
             Claude Code / Pi
@@ -152,17 +152,20 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
           </text>
           <text x="224" y="115" fill="var(--text-secondary)" fontSize="12">
             {isZh
-              ? '<20 fast · 20–84 work · ≥85 plan'
-              : '<20 fast · 20–84 work · ≥85 plan'}
+              ? '<20 fast · 20–84 work'
+              : '<20 fast · 20–84 work'}
+          </text>
+          <text x="224" y="130" fill="var(--text-secondary)" fontSize="12">
+            ≥85 plan
           </text>
           <text
             x="224"
-            y="138"
+            y="150"
             fill="var(--text-muted)"
             fontSize="11"
             className="font-mono"
           >
-            cold/warm + cache_control
+            cold/warm + cache
           </text>
 
           {/* Arrow 2 -> 3 */}
@@ -199,7 +202,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
           <text x="438" y="114" fill="var(--text-secondary)" fontSize="12">
             {isZh
               ? '保留 30k+ 提示词前缀缓存'
-              : 'Preserve 30k+ prompt caches'}
+              : 'Preserve 30k+ cache'}
           </text>
           <text
             x="438"
@@ -208,7 +211,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             fontSize="11"
             className="font-mono"
           >
-            Redis / Memory · 89.3% cache
+            Redis/Memory · 89.3%
           </text>
 
           {/* Arrow 3 -> 4 */}
@@ -241,7 +244,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             {isZh ? '仅做模型转发 + L6' : 'Forwarding only + L6'}
           </text>
           <text x="644" y="114" fill="var(--text-secondary)" fontSize="12">
-            {isZh ? '429/5xx/空输出自动升级' : 'fast → work → plan retry'}
+            {isZh ? '429/5xx/空输出升级' : 'fast → work → plan'}
           </text>
           <text
             x="644"
@@ -264,7 +267,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
           <rect
             x="412"
             y="168"
-            width={isZh ? 216 : 244}
+            width={isZh ? 250 : 300}
             height="19"
             rx="3"
             fill="var(--surface-card)"
@@ -325,7 +328,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
           <text x="58" y="334" fill="var(--text-secondary)" fontSize="12">
             {isZh
               ? '4 类 fail-closed 成本口径'
-              : '4 fail-closed cost bases (CNY/USD)'}
+              : '4 fail-closed cost bases'}
           </text>
           <text x="58" y="352" fill="var(--text-secondary)" fontSize="12">
             {isZh
@@ -370,7 +373,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
           <text x="306" y="352" fill="var(--text-secondary)" fontSize="12">
             {isZh
               ? 'Claude Code ↔ Pi 六轮双向交接'
-              : 'Claude Code ↔ Pi 6-round handoff'}
+              : 'Claude Code ↔ Pi handoff'}
           </text>
           <text
             x="306"
@@ -433,7 +436,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             fontSize="11"
             className="font-mono"
           >
-            status: CONDITIONAL GO (dogfood)
+            status: CONDITIONAL GO
           </text>
 
           {/* Arrows inside bypass container */}
