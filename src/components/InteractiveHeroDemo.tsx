@@ -380,7 +380,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
     <div
       ref={rootRef}
       data-visible={isVisible}
-      className="topics-demo my-6 overflow-hidden rounded-lg border border-[var(--line-structure)] bg-[var(--surface-card)] shadow-[0_6px_28px_rgba(0,0,0,0.05)]"
+      className="topics-demo my-6 overflow-hidden rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)] shadow-[0_6px_28px_rgba(0,0,0,0.05)]"
     >
       {/* Top window switcher matching Langfuse Topics demo toggling between Trace & Topics LIVE */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-structure)] bg-[var(--surface-chrome)] px-3.5 py-2">

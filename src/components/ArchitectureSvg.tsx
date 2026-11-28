@@ -14,7 +14,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
 
   return (
     <figure className="my-6 overflow-x-auto">
-      <div className="min-w-[660px] rounded-md border border-[var(--line-structure)] bg-[var(--surface-card)]/70 p-3 sm:p-4">
+      <div className="min-w-[660px] rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)]/70 p-3 sm:p-4">
         <svg
           viewBox="0 0 800 486"
           className="h-auto w-full select-none"

@@ -517,7 +517,7 @@ export const FloatingAskBar: React.FC<FloatingAskBarProps> = ({
   return (
     <div className="pointer-events-none fixed right-0 bottom-4 left-0 z-30 flex justify-center px-4">
       <div
-        className={`pointer-events-auto flex items-center gap-2 rounded-lg border border-[var(--line-structure)] bg-[var(--surface-card)]/95 px-3 py-1.5 shadow-[var(--shadow-interactive)] backdrop-blur ${CONTROL_TRANSITION} hover:-translate-y-px`}
+        className={`pointer-events-auto flex items-center gap-2 rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)]/95 px-3 py-1.5 shadow-[var(--shadow-interactive)] backdrop-blur ${CONTROL_TRANSITION} hover:-translate-y-px`}
       >
         <button
           type="button"
@@ -594,7 +594,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         aria-modal="true"
         aria-label={isZh ? '搜索文档' : 'Search documentation'}
         tabIndex={-1}
-        className="panel-enter w-full max-w-xl overflow-hidden rounded-lg border border-[var(--line-structure)] bg-[var(--surface-card)] shadow-[var(--shadow-floating)]"
+        className="panel-enter w-full max-w-xl overflow-hidden rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)] shadow-[var(--shadow-floating)]"
       >
         <div className="flex items-center gap-2 border-b border-[var(--line-structure)] px-3.5 py-2.5">
           <Search className="h-4 w-4 text-[var(--text-muted)]" />
@@ -721,7 +721,7 @@ export const AskModal: React.FC<AskModalProps> = ({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="panel-enter flex max-h-[82vh] w-full max-w-xl flex-col overflow-hidden rounded-lg border border-[var(--line-structure)] bg-[var(--surface-card)] shadow-[var(--shadow-floating)]"
+        className="panel-enter flex max-h-[82vh] w-full max-w-xl flex-col overflow-hidden rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)] shadow-[var(--shadow-floating)]"
       >
         <div className="flex shrink-0 items-center justify-between border-b border-[var(--line-structure)] bg-[var(--surface-chrome)] px-4 py-3">
           <div className="flex items-center gap-2">
