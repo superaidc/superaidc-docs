@@ -356,8 +356,8 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   return (
     <>
       <aside className="hidden w-[252px] shrink-0 border-r border-[var(--line-structure)] bg-[var(--surface-chrome)] lg:block">
-        {/* 134px = measured sticky header height (32px announcement + 57px navbar + 45px tabs). */}
-        <div className="sticky top-[134px] h-[calc(100vh-134px)]">
+        {/* Sticky chrome follows the measured header and coarse-pointer target expansion. */}
+        <div className="sticky top-[var(--sticky-header-offset)] h-[calc(100vh_-_var(--sticky-header-offset))]">
           {navContent}
         </div>
       </aside>
@@ -417,7 +417,7 @@ export const RightToc: React.FC<RightTocProps> = ({
 
   return (
     <aside className="hidden w-[236px] shrink-0 border-l border-[var(--line-structure)] bg-[var(--surface-chrome)] xl:block">
-      <div className="sticky top-[134px] flex h-[calc(100vh-134px)] flex-col justify-between px-4 py-6">
+      <div className="sticky top-[var(--sticky-header-offset)] flex h-[calc(100vh_-_var(--sticky-header-offset))] flex-col justify-between px-4 py-6">
         {/* Negative margin + matching padding keeps the shared focus outline unclipped when the list scrolls;
             py-1 adds the same breathing room above the first and below the last entry. */}
         <div className="-mx-1 min-h-0 overflow-y-auto px-1 py-1">

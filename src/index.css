@@ -21,6 +21,8 @@
   --shadow-interactive: 0 5px 16px rgba(24, 24, 27, 0.055);
   --radius-control: 6px;
   --radius-panel: 10px;
+  --sticky-header-offset: 134px;
+  --section-scroll-offset: 136px;
   --motion-fast: 140ms;
   --motion-base: 220ms;
   --motion-enter: 420ms;
@@ -164,6 +166,21 @@ pre,
   border-color: var(--line-strong);
   background-color: var(--surface-elevated);
   color: var(--text-primary);
+}
+
+@media (pointer: coarse) {
+  :root {
+    --sticky-header-offset: 152px;
+    --section-scroll-offset: 154px;
+  }
+
+  :where(a, button, input, select, textarea, [role='button']):is([class*='min-h-'], [aria-label]) {
+    min-height: 44px;
+  }
+
+  :where(a, button, input, select, textarea, [role='button'])[aria-label] {
+    min-width: 44px;
+  }
 }
 
 .page-enter {

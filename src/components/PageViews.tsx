@@ -43,9 +43,8 @@ interface PageViewsProps {
   onAskQuestion: (q: string) => void;
 }
 
-/* Shared composition: section rhythm, heading scale, and lead paragraph measure.
-   136px anchor offset = 134px sticky header + 2px breathing room. */
-const SECTION = 'mt-12 scroll-mt-[136px]';
+/* Anchor offsets track the measured header and expand for coarse-pointer targets. */
+const SECTION = 'mt-12 scroll-mt-[var(--section-scroll-offset)]';
 const HEADING = 'text-[22px] font-semibold tracking-tight text-[var(--text-primary)]';
 const LEAD = 'mt-3 max-w-[72ch] text-[15px] leading-7 text-[var(--text-secondary)]';
 
@@ -143,7 +142,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
       </div>
 
       {/* H1 & Lead */}
-      <section id="hero" className="scroll-mt-[136px]">
+      <section id="hero" className="scroll-mt-[var(--section-scroll-offset)]">
         <h1 className="text-[30px] font-bold tracking-tight text-[var(--text-primary)] sm:text-[34px]">
           {meta.title[lang]}
         </h1>
