@@ -849,7 +849,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
               onClick={() => setHelpfulVote('good')}
               className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[var(--radius-control)] border px-2.5 py-1 text-xs font-medium transition-colors duration-[var(--motion-fast)] ${
                 helpfulVote === 'good'
-                  ? 'border-emerald-600 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                  ? 'border-[var(--status-success)] bg-[var(--status-success)]/15 text-[var(--status-success)]'
                   : 'border-[var(--line-structure)] bg-[var(--surface-card)] text-[var(--text-secondary)] secondary-control'
               }`}
             >
@@ -862,7 +862,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
               onClick={() => setHelpfulVote('bad')}
               className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[var(--radius-control)] border px-2.5 py-1 text-xs font-medium transition-colors duration-[var(--motion-fast)] ${
                 helpfulVote === 'bad'
-                  ? 'border-rose-600 bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                  ? 'border-[var(--status-danger)] bg-[var(--status-danger)]/15 text-[var(--status-danger)]'
                   : 'border-[var(--line-structure)] bg-[var(--surface-card)] text-[var(--text-secondary)] secondary-control'
               }`}
             >

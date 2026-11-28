@@ -98,9 +98,9 @@ export const StepTimeline: React.FC<StepTimelineProps> = ({ steps, lang }) => {
                       className="inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-[var(--radius-control)] px-1.5 py-0.5 text-[11px] text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] secondary-control"
                     >
                       {copyState === 'copied' ? (
-                        <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                        <Check className="h-3 w-3 text-[var(--status-success)]" />
                       ) : copyState === 'error' ? (
-                        <AlertCircle className="h-3 w-3 text-rose-600 dark:text-rose-400" />
+                        <AlertCircle className="h-3 w-3 text-[var(--status-danger)]" />
                       ) : (
                         <Copy className="h-3 w-3" />
                       )}

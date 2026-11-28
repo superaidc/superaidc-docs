@@ -17,6 +17,9 @@
   --accent-hover: #4338ca;
   --accent-soft: rgba(79, 70, 229, 0.08);
   --status-success: #10b981;
+  --status-danger: #e11d48;
+  --status-warning: #d97706;
+  --status-info: #0284c7;
   --shadow-floating: 0 16px 42px rgba(24, 24, 27, 0.09);
   --shadow-interactive: 0 5px 16px rgba(24, 24, 27, 0.055);
   --radius-control: 6px;
@@ -58,6 +61,9 @@
   --accent-hover: #a5b4fc;
   --accent-soft: rgba(129, 140, 248, 0.12);
   --status-success: #34d399;
+  --status-danger: #fb7185;
+  --status-warning: #fbbf24;
+  --status-info: #38bdf8;
   --shadow-floating: 0 18px 48px rgba(0, 0, 0, 0.34);
   --shadow-interactive: 0 6px 18px rgba(0, 0, 0, 0.22);
   --link-color: var(--accent-primary);

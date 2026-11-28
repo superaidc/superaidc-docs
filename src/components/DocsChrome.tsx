@@ -162,7 +162,7 @@ export const HeaderChrome: React.FC<HeaderChromeProps> = ({
               title={isZh ? 'Switch to English (L)' : '切换至中文 (L)'}
               className={`inline-flex cursor-pointer items-center gap-1.5 border border-[var(--line-structure)] bg-[var(--surface-card)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] ${CONTROL_BASE} secondary-control`}
             >
-              <Languages className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+              <Languages className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
               <span>{isZh ? '中文 / EN' : 'EN / 中文'}</span>
               <kbd className="hidden rounded border border-[var(--line-structure)] bg-[var(--surface-chrome)] px-1 font-mono text-[10px] text-[var(--text-muted)] md:inline">
                 L
@@ -725,7 +725,7 @@ export const AskModal: React.FC<AskModalProps> = ({
       >
         <div className="flex shrink-0 items-center justify-between border-b border-[var(--line-structure)] bg-[var(--surface-chrome)] px-4 py-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+            <Sparkles className="h-4 w-4 text-[var(--accent-primary)]" />
             <span
               id={titleId}
               className="text-sm font-semibold text-[var(--text-primary)]"

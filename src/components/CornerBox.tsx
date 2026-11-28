@@ -94,9 +94,9 @@ export const Callout: React.FC<CalloutProps> = ({
       <div className="flex items-start gap-3">
         <span className="mt-0.5 shrink-0">
           {variant === 'warning' ? (
-            <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+            <AlertTriangle className="h-4 w-4 text-[var(--status-warning)]" />
           ) : (
-            <Info className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+            <Info className="h-4 w-4 text-[var(--status-info)]" />
           )}
         </span>
         <div className="min-w-0 flex-1 space-y-1">{children}</div>
@@ -177,9 +177,9 @@ export const CopyPageButton: React.FC<CopyPageButtonProps> = ({
           className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors duration-[var(--motion-fast)] secondary-control"
         >
           {copyState === 'copied' ? (
-            <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Check className="h-3.5 w-3.5 text-[var(--status-success)]" />
           ) : copyState === 'error' ? (
-            <AlertCircle className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
+            <AlertCircle className="h-3.5 w-3.5 text-[var(--status-danger)]" />
           ) : (
             <Copy className="h-3.5 w-3.5" />
           )}

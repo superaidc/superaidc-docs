@@ -187,9 +187,9 @@ export const AccordionSpecViewer: React.FC<AccordionSpecViewerProps> = ({
                 className="absolute top-2.5 right-2.5 z-10 inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-control)] border border-[var(--line-structure)] bg-[var(--surface-card)] px-2 py-1 text-[11px] text-[var(--text-secondary)] shadow-[var(--shadow-interactive)] transition-colors duration-[var(--motion-fast)] secondary-control"
               >
                 {copyState === 'copied' ? (
-                  <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                  <Check className="h-3 w-3 text-[var(--status-success)]" />
                 ) : copyState === 'error' ? (
-                  <AlertCircle className="h-3 w-3 text-rose-600 dark:text-rose-400" />
+                  <AlertCircle className="h-3 w-3 text-[var(--status-danger)]" />
                 ) : (
                   <Copy className="h-3 w-3" />
                 )}

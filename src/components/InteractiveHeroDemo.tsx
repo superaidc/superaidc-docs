@@ -385,13 +385,13 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
       {/* Top window switcher matching Langfuse Topics demo toggling between Trace & Topics LIVE */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-structure)] bg-[var(--surface-chrome)] px-3.5 py-2">
         <div className="flex items-center gap-2">
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[var(--accent-soft)] text-[var(--accent-primary)]">
             <Layers className="h-3.5 w-3.5" />
           </span>
           <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
             SuperAIDC
           </span>
-          <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-emerald-700 dark:text-emerald-300">
+          <span className="inline-flex items-center gap-1 rounded bg-[var(--status-success)]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-[var(--status-success)]">
             <span className="live-dot h-1.5 w-1.5 rounded-full" />
             LIVE
           </span>
@@ -814,7 +814,7 @@ export const InteractiveHeroDemo: React.FC<InteractiveHeroDemoProps> = ({
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded bg-[var(--accent-soft)] text-[var(--accent-primary)]">
                     <Activity className="h-3.5 w-3.5" />
                   </span>
                   <span className="font-mono text-base font-semibold text-[var(--text-primary)]">
