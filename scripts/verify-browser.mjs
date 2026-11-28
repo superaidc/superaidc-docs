@@ -59,6 +59,8 @@ try {
   await page.getByRole('button', { name: '搜索文档', exact: true }).click();
   const searchDialog = page.getByRole('dialog');
   await searchDialog.getByPlaceholder(/搜索智能路由/).fill('成本');
+  await searchDialog.getByPlaceholder(/搜索智能路由/).dispatchEvent('keydown', { key: 'Enter', isComposing: true, keyCode: 229 });
+  assert.equal(await searchDialog.count(), 1);
   assert.ok(await searchDialog.getByRole('button').count() >= 2);
   await searchDialog.getByRole('button').last().focus();
   await page.keyboard.press('Tab');
@@ -106,6 +108,12 @@ try {
   assert.deepEqual(await page.evaluate(() => window.__openedUrls), []);
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'zh-CN');
   assert.equal(await askDialog.evaluate((dialog) => dialog.textContent.match(/什么是智能路由/g)?.length), 1);
+  for (const question of ['六层路由分别是哪六层？', 'FinOps 如何导出 FOCUS 1.4？', 'RSI 的 G0–G6 门禁是什么？', '什么是四大 HARD 红线？']) {
+    await askDialog.locator('input').fill(question);
+    await askDialog.getByRole('button', { name: '发送', exact: true }).click();
+  }
+  await page.waitForFunction(() => document.querySelector('[role="dialog"] .overflow-y-auto')?.scrollTop > 0);
+  assert.equal(await askDialog.locator('.overflow-y-auto').evaluate((element) => element.scrollTop + element.clientHeight >= element.scrollHeight - 2), true);
   await page.keyboard.press('Escape');
   assert.equal(await page.evaluate(() => document.body.style.overflow), '');
   checks.push('overlay shortcuts suppressed and Ask history not duplicated');
@@ -251,6 +259,7 @@ try {
   assert.equal(await drawerTrigger.getAttribute('aria-expanded'), 'true');
   await mobilePage.getByRole('button', { name: '快速部署与接入', exact: true }).tap();
   await mobilePage.waitForFunction(() => Math.abs(document.getElementById('get-started').getBoundingClientRect().top - 154) <= 2);
+  await mobilePage.waitForFunction(() => document.activeElement?.tagName === 'H2' && document.activeElement?.textContent?.includes('快速开始'));
   assert.equal(await mobilePage.evaluate(() => document.body.style.overflow), '');
   assertClean(mobileTrack);
   await mobile.close();

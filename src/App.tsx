@@ -54,7 +54,16 @@ export const App: React.FC = () => {
       navigationTimerRef.current = window.setTimeout(() => {
         navigationTimerRef.current = null;
         const el = document.getElementById(anchor);
-        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        if (el) {
+          el.scrollIntoView({ behavior: 'auto', block: 'start' });
+          const heading = el.matches('h1,h2,h3')
+            ? el
+            : el.querySelector<HTMLElement>('h1,h2,h3');
+          if (heading) {
+            heading.tabIndex = -1;
+            heading.focus({ preventScroll: true });
+          }
+        }
       }, 60);
     } else {
       window.scrollTo({ top: 0, behavior: 'auto' });

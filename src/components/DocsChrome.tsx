@@ -624,7 +624,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && filtered[0]) {
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229 && filtered[0]) {
                 e.preventDefault();
                 onSelect(filtered[0].pageId, filtered[0].anchor);
                 onClose();
@@ -703,6 +703,7 @@ export const AskModal: React.FC<AskModalProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const titleId = useId();
   const handledQuestionRef = useRef<string | null>(null);
+  const historyRef = useRef<HTMLDivElement>(null);
 
   // Initial focus, Tab containment, Escape-to-close, scroll lock, and focus restoration.
   useFocusTrap(open, panelRef, onClose, inputRef);
@@ -720,6 +721,12 @@ export const AskModal: React.FC<AskModalProps> = ({
       ]);
     }
   }, [open, initialQuestion, lang]);
+
+  useEffect(() => {
+    if (open && historyRef.current) {
+      historyRef.current.scrollTop = historyRef.current.scrollHeight;
+    }
+  }, [history.length, open]);
 
   if (!open) return null;
 
@@ -777,7 +784,10 @@ export const AskModal: React.FC<AskModalProps> = ({
           </button>
         </div>
 
-        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4 text-sm">
+        <div
+          ref={historyRef}
+          className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4 text-sm"
+        >
           {history.length === 0 && (
             <div className="space-y-2.5">
               <p className="text-xs text-[var(--text-secondary)]">
