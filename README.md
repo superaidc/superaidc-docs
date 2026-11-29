@@ -55,7 +55,7 @@ npm run preview  # Preview the production build
 所有产品数据与工程指标均来自 [github.com/superaidc](https://github.com/superaidc) 组织下的仓库：
 
 - **aidc-lab** (:4000) — 六层路由引擎验证实验室
-- **aidc-finops** (:8090) — V5 只读成本账本与 FOCUS 1.4
+- **aidc-finops** (:8090) — V5 只读成本账本与 FOCUS 1.4 列映射草案导出
 - **aidc-rsi-poc** — G0–G6 门控外环 RSI PoC
 - **session-memory-poc** — 双轨记忆与 V5 跨端检查点
 
