@@ -75,6 +75,10 @@ npm run test:browser
 - **aidc-rsi-poc** — G0–G6 门控外环 RSI PoC
 - **session-memory-poc** — 双轨记忆与 V5 跨端检查点
 
+## 变更日志 / Changelog
+
+查看 [CHANGELOG.md](CHANGELOG.md) 获取版本历史。
+
 ## License
 
 MIT
