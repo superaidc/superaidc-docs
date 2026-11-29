@@ -304,8 +304,8 @@ export const PageViews: React.FC<PageViewsProps> = ({
                   </button>,
                   isZh ? '只读成本核算与任务监控' : 'Read-only cost accounting & task monitor',
                   isZh
-                    ? 'PG 16 UTC 月分区、uuid5 去重、4 类 fail-closed 口径、月度锁账与 FOCUS 1.4 CSV 导出。'
-                    : 'PG 16 monthly partitions, uuid5 dedup, 4 fail-closed cost bases, close & FOCUS 1.4 export.',
+                    ? 'PG 16 UTC 月分区、uuid5 去重、4 类 fail-closed 口径、月度锁账与 FOCUS 1.4 列映射草案导出。'
+                    : 'PG 16 monthly partitions, uuid5 dedup, 4 fail-closed cost bases, close & draft FOCUS 1.4 column-mapping export.',
                 ],
                 [
                   <button
@@ -317,8 +317,8 @@ export const PageViews: React.FC<PageViewsProps> = ({
                   </button>,
                   isZh ? '递归自我改进（RSI）外环旁路' : 'Recursive self-improvement (RSI) outer loop',
                   isZh
-                    ? 'G0–G6 七道门禁 + Mem0 user_id 隔离 + 24 组配对任务；90 测试通过（小规模试用 CONDITIONAL GO）。'
-                    : 'G0–G6 gates + Mem0 user_id isolation + 24 paired tasks; 90 tests passed (CONDITIONAL GO dogfood).',
+                    ? 'G0–G6 七道门禁 + Mem0 user_id 隔离 + 24 组配对任务；90 测试通过（2026-11-05 小范围内部试用 CONDITIONAL GO）。'
+                    : 'G0–G6 gates + Mem0 user_id isolation + 24 paired tasks; 90 tests passed (CONDITIONAL GO for a small internal trial on 2026-11-05).',
                 ],
                 [
                   <button
@@ -488,8 +488,8 @@ export const PageViews: React.FC<PageViewsProps> = ({
               </p>
               <p className="text-[var(--text-secondary)]">
                 {isZh
-                  ? '1）千席预演在 20 req/s 突增压测（发起 901 / 完成 696）时因模型网关容器内存溢出（OOM）触发容量门控，且网关 v1.112.0-rc.1 处于 blocked_native_utc（无计费周期窗口键、非企业版上限 125 成员）；2）策略实验室校准器修复后在 415 条记录上质量/通过率重标定为 0.245783（calibrated: false），小范围内部试用为 CONDITIONAL GO，千人开放前仍为 NO-GO。'
-                  : '(1) The 1,000-seat rehearsal at 20 req/s (901 initiated / 696 completed) hit a Model Gateway container OOM and remains blocked_native_utc on gateway v1.112.0-rc.1 (missing billing-period window keys & 125-member tier cap); (2) the Policy Lab scorer recalibrated to 0.245783 across 415 records (calibrated: false): CONDITIONAL GO for dogfood, NO-GO for mass rollout.'}
+                  ? '1）容量分三种状态：千席隔离短压只用于诊断，20 req/s 一次（发起 901 / 完成 696）因模型网关容器内存溢出（OOM）中断，容量门保持关闭；千席规模按冻结的放量条件逐档评审，尚未开始。网关 v1.112.0-rc.1 处于 blocked_native_utc（无计费周期窗口键、非企业版上限 125 成员）；2）策略实验室校准器修复后在 415 条记录上质量/通过率重标定为 0.245783（calibrated: false），2026-11-05 的小范围内部试用结论为 CONDITIONAL GO，千人开放前仍为 NO-GO。'
+                  : '(1) Capacity has three states: the isolated 1,000-seat short load is diagnostic only, and its 20 req/s run (901 initiated / 696 completed) was cut short by a Model Gateway container OOM, so the capacity gate stays closed; 1,000-seat rollout is reviewed stage by stage against frozen conditions and has not started. Gateway v1.112.0-rc.1 remains blocked_native_utc (missing billing-period window keys & 125-member tier cap); (2) the Policy Lab scorer recalibrated to 0.245783 across 415 records (calibrated: false); the CONDITIONAL GO of 2026-11-05 covers a small internal trial, and mass rollout stays NO-GO.'}
               </p>
             </Callout>
           </section>
@@ -700,8 +700,8 @@ export const PageViews: React.FC<PageViewsProps> = ({
             </h2>
             <Callout variant="warning">
               {isZh
-                ? 'finops.focus_export 按 month × org × deployment × channel × currency 聚合导出 FOCUS 1.4 标准列及 FOCUS 1.5-cr AI Token 扩展列（x_ 前缀）。若存在同组混币种、待关联调用或未核销跨期贷项凭证，将直接以 exit code 2 拒绝导出。'
-                : 'python -m finops.focus_export emits FOCUS 1.4 CSV columns plus x_ FOCUS 1.5-cr AI token extensions, exiting with code 2 on mixed currencies, pending call correlations, or unclosed invoice credits.'}
+                ? 'finops.focus_export 按 month × org × deployment × channel × currency 聚合导出 FOCUS 1.4 列映射草案，AI Token 明细放在 x_ 前缀的扩展列。若存在同组混币种、待关联调用或未核销跨期贷项凭证，将直接以 exit code 2 拒绝导出。草案尚未正式出件。'
+                : 'python -m finops.focus_export emits a draft FOCUS 1.4 column-mapping CSV with AI token detail in x_ extension columns, exiting with code 2 on mixed currencies, pending call correlations, or unclosed invoice credits. The draft has not been formally released.'}
             </Callout>
           </section>
         </>
@@ -744,8 +744,8 @@ export const PageViews: React.FC<PageViewsProps> = ({
             </h2>
             <Callout variant="warning">
               {isZh
-                ? '已固化 24 组公开任务配对（fixtures/public-task-pairs-v1.json），90 项测试通过（81 项断网 CI + 9 项约束检查）。11 月 26 日修复空输出/截断记分漏洞后，415 条归档样本得分重算为 0.245783（cost_cny=27.87674）。当前仅对小范围内部试用 CONDITIONAL GO；live-mem0 未授权禁用、阈值待校准（calibrated: false）、propose()/配额/限流待补齐，对千人用户 NO-GO。'
-                : '24 frozen task pairs & 90 passing tests (81 offline CI + 9 constraint checks). Scorer fix (Nov 26) recalibrated 415 records to 0.245783. CONDITIONAL GO for dogfood; NO-GO for thousands of users until calibration, propose(), quotas, and rate limits complete.'}
+                ? '已固化 24 组公开任务配对（fixtures/public-task-pairs-v1.json），90 项测试通过（81 项断网 CI + 9 项约束检查）。11 月 26 日修复空输出/截断记分漏洞后，415 条归档样本得分重算为 0.245783（cost_cny=27.87674）。2026-11-05 的小范围内部试用结论为 CONDITIONAL GO；live-mem0 未授权禁用、阈值待校准（calibrated: false）、propose()/配额/限流待补齐，对千人用户 NO-GO。'
+                : '24 frozen task pairs & 90 passing tests (81 offline CI + 9 constraint checks). Scorer fix (Nov 26) recalibrated 415 records to 0.245783. CONDITIONAL GO for a small internal trial on 2026-11-05; NO-GO for thousands of users until calibration, propose(), quotas, and rate limits complete.'}
             </Callout>
           </section>
         </>
@@ -1054,7 +1054,7 @@ export const PageViews: React.FC<PageViewsProps> = ({
                     onClick={() => onNavigatePage('finops', 'focus')}
                     className="cursor-pointer hover:text-[var(--text-primary)]"
                   >
-                    FOCUS 1.4 / 1.5-cr
+                    FOCUS 1.4（列映射草案）
                   </button>
                 </li>
               </ul>

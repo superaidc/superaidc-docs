@@ -288,8 +288,8 @@ export const MAIN_FAQS: FaqItem[] = [
       en: `How does ${PRODUCT_LABELS.finops.en} handle multi-currency reconciliation and unattributed traffic? Can it block requests?`,
     },
     answer: {
-      zh: `${PRODUCT_LABELS.finops.zh}是纯粹的只读账本，永不代理模型流量也不做预算熔断（预算控制归属${PRODUCT_LABELS.gateway.zh} Virtual Keys）。缺失归属的流量落入 unattributed 桶；4 类成本口径均采用 fail-closed 机制。执行 FOCUS 1.4 导出时，若同聚合组混币种、存在待关联调用或未核销采购贷项凭证，将直接以 exit code 2 拒绝导出。`,
-      en: `${PRODUCT_LABELS.finops.en} is a strictly read-only ledger—it never proxies traffic or circuit-breaks budgets (handled by ${PRODUCT_LABELS.gateway.en} Virtual Keys). Unmatched attribution lands in an unattributed bucket; all 4 cost bases are fail-closed. FOCUS 1.4 export exits with code 2 on mixed currencies, pending call correlations, or unclosed invoice credits.`,
+      zh: `${PRODUCT_LABELS.finops.zh}是纯粹的只读账本，永不代理模型流量也不做预算熔断（预算控制归属${PRODUCT_LABELS.gateway.zh} Virtual Keys）。缺失归属的流量落入 unattributed 桶；4 类成本口径均采用 fail-closed 机制。FOCUS 1.4 导出目前是列映射草案，尚未正式出件；同聚合组混币种、存在待关联调用或未核销采购贷项凭证时以 exit code 2 拒绝导出。`,
+      en: `${PRODUCT_LABELS.finops.en} is a strictly read-only ledger—it never proxies traffic or circuit-breaks budgets (handled by ${PRODUCT_LABELS.gateway.en} Virtual Keys). Unmatched attribution lands in an unattributed bucket; all 4 cost bases are fail-closed. The FOCUS 1.4 export is a draft column mapping and has not been formally released; it exits with code 2 on mixed currencies, pending call correlations, or unclosed invoice credits.`,
     },
     links: [
       {
@@ -305,8 +305,8 @@ export const MAIN_FAQS: FaqItem[] = [
       en: 'What is the verified readiness status for multi-client use and 1,000-seat rollout?',
     },
     answer: {
-      zh: `核心证据链已通过多端验证：Claude Code 2.1.267 / Pi 1.5.2 / OpenCode 2.3.0 通过全部 44 项检查；${PRODUCT_LABELS.memory.zh}完成 6 轮 Claude Code ↔ Pi 双向交接；${PRODUCT_LABELS.rsi.zh}对小规模内部试用为 CONDITIONAL GO。但千席预演在 20 req/s 压测（901 发起 / 696 完成）时因${PRODUCT_LABELS.gateway.zh}镜像 VM 全局 OOM 及 v1.112.0-rc.1 原生周期计数缺陷处于 blocked_native_utc，千席大规模开放前仍为 NO-GO。`,
-      en: `Core evidence passed 44 checks across Claude Code 2.1.267, Pi 1.5.2, and OpenCode 2.3.0; ${PRODUCT_LABELS.memory.en} passed 6-round Claude Code ↔ Pi handoffs; ${PRODUCT_LABELS.rsi.en} is CONDITIONAL GO for small internal dogfood. However, the 1,000-seat burst test (901 initiated / 696 completed at 20 req/s) hit ${PRODUCT_LABELS.gateway.en} VM OOM and lacks billing-period native counters on v1.112.0-rc.1 (blocked_native_utc), keeping mass rollout NO-GO until resolved.`,
+      zh: `核心证据链已通过多端验证：Claude Code 2.1.267 / Pi 1.5.2 / OpenCode 2.3.0 通过全部 44 项检查；${PRODUCT_LABELS.memory.zh}完成 6 轮 Claude Code ↔ Pi 双向交接；${PRODUCT_LABELS.rsi.zh}的 CONDITIONAL GO 是 2026-11-05 对小范围内部试用的结论。容量分三种状态：千席隔离短压只用于诊断，20 req/s 一次（901 发起 / 696 完成）因${PRODUCT_LABELS.gateway.zh}镜像 VM 全局 OOM 中断，容量门保持关闭；千席规模按冻结的放量条件逐档评审，尚未开始。v1.112.0-rc.1 的原生周期计数仍为 blocked_native_utc，大规模开放前为 NO-GO。`,
+      en: `Core evidence passed 44 checks across Claude Code 2.1.267, Pi 1.5.2, and OpenCode 2.3.0; ${PRODUCT_LABELS.memory.en} passed 6-round Claude Code ↔ Pi handoffs; ${PRODUCT_LABELS.rsi.en} received CONDITIONAL GO for a small internal trial on 2026-11-05. Capacity has three states: the isolated 1,000-seat short load is diagnostic only, and its 20 req/s run (901 initiated / 696 completed) was cut short by ${PRODUCT_LABELS.gateway.en} VM OOM, so the capacity gate stays closed; 1,000-seat rollout is reviewed stage by stage against frozen conditions and has not started. Billing-period native counters remain blocked_native_utc on v1.112.0-rc.1, keeping mass rollout NO-GO.`,
     },
     links: [
       {
@@ -366,8 +366,8 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     },
     category: PRODUCT_LABELS.finops,
     snippet: {
-      zh: 'PG 16 UTC 月分区、4 类 fail-closed 成本口径、月结锁账、FOCUS 1.4 CSV 导出',
-      en: 'PG 16 UTC monthly partitions, 4 fail-closed cost bases, monthly close, FOCUS 1.4 CSV',
+      zh: 'PG 16 UTC 月分区、4 类 fail-closed 成本口径、月结锁账、FOCUS 1.4 列映射草案导出',
+      en: 'PG 16 UTC monthly partitions, 4 fail-closed cost bases, monthly close, draft FOCUS 1.4 column mapping',
     },
     keywords: 'finops 8090 focus 1.4 1.5 postgresql list_cost gateway_cost billed_cost reserved_cost',
   },
@@ -380,8 +380,8 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     },
     category: PRODUCT_LABELS.rsi,
     snippet: {
-      zh: 'Brain/Hands/Feet/Memory/Gateway 五层解耦、24 组固化任务、CONDITIONAL GO',
-      en: '5-layer decoupled loop, G0-G6 fail-closed gates, 24 paired tasks, CONDITIONAL GO',
+      zh: 'Brain/Hands/Feet/Memory/Gateway 五层解耦、24 组固化任务、2026-11-05 小范围试用 CONDITIONAL GO',
+      en: '5-layer decoupled loop, G0-G6 fail-closed gates, 24 paired tasks, CONDITIONAL GO for a small trial on 2026-11-05',
     },
     keywords: 'rsi g0 g1 g2 g3 g4 g5 g6 loop_once mem0 policy conditional go',
   },
@@ -461,8 +461,8 @@ export const PAGE_META: Record<
     ],
     title: PRODUCT_LABELS.finops,
     subtitle: {
-      zh: `${PRODUCT_LABELS.finops.zh}是只读成本核算与任务监控能力：基于 PostgreSQL 16 UTC 月分区账本，以 fail-closed 四口径模型进行组织/团队/主体的原币种对账、月度锁账与 FOCUS 1.4 标准导出。`,
-      en: `${PRODUCT_LABELS.finops.en} provides read-only cost accounting and task monitoring through UTC monthly-partitioned PostgreSQL 16 tables, 4 fail-closed cost bases, original-currency reconciliation, monthly statement closes, and FOCUS 1.4 CSV exports.`,
+      zh: `${PRODUCT_LABELS.finops.zh}是只读成本核算与任务监控能力：基于 PostgreSQL 16 UTC 月分区账本，以 fail-closed 四口径模型进行组织/团队/主体的原币种对账、月度锁账与 FOCUS 1.4 列映射草案导出。`,
+      en: `${PRODUCT_LABELS.finops.en} provides read-only cost accounting and task monitoring through UTC monthly-partitioned PostgreSQL 16 tables, 4 fail-closed cost bases, original-currency reconciliation, monthly statement closes, and draft FOCUS 1.4 column-mapping CSV exports.`,
     },
   },
   rsi: {
@@ -517,18 +517,18 @@ export function answerAiQuestion(q: string, lang: Lang): string {
   }
   if (lower.includes('cost intelligence') || lower.includes('成本智能') || lower.includes('finops') || lower.includes('成本') || lower.includes('focus') || lower.includes('8090') || lower.includes('账本')) {
     return isZh
-      ? `${PRODUCT_LABELS.finops.zh}是只读账本，基于 PostgreSQL 16 UTC 月分区表（迁移 001–015），通过 uuid5 全局去重关联路由归档与${PRODUCT_LABELS.gateway.zh} SpendLog。维护 list_cost、gateway_cost、billed_cost、reserved_cost 四类 fail-closed 成本口径，支持按 org/team/principal 原币种（CNY/USD）对账、月结锁账（aidc-statement-close/v1），并导出符合 FOCUS 1.4 及 FOCUS 1.5-cr AI 扩展列的 CSV；遇混币种或未核销贷项凭证将以 exit code 2 拒绝导出。`
-      : `${PRODUCT_LABELS.finops.en} is a strictly read-only ledger backed by UTC monthly-partitioned PostgreSQL 16 tables (migrations 001–015). It deduplicates events via uuid5, correlates routing archive & ${PRODUCT_LABELS.gateway.en} SpendLog rows across 4 fail-closed cost bases (list_cost, gateway_cost, billed_cost, reserved_cost), seals monthly closes, and exports FOCUS 1.4 CSVs (exiting 2 on mixed currencies or unclosed invoice credits).`;
+      ? `${PRODUCT_LABELS.finops.zh}是只读账本，基于 PostgreSQL 16 UTC 月分区表（迁移 001–015），通过 uuid5 全局去重关联路由归档与${PRODUCT_LABELS.gateway.zh} SpendLog。维护 list_cost、gateway_cost、billed_cost、reserved_cost 四类 fail-closed 成本口径，支持按 org/team/principal 原币种（CNY/USD）对账、月结锁账（aidc-statement-close/v1），并导出 FOCUS 1.4 列映射的 CSV 草案，AI token 明细放在 x_ 扩展列；遇混币种或未核销贷项凭证将以 exit code 2 拒绝导出。草案尚未正式出件。`
+      : `${PRODUCT_LABELS.finops.en} is a strictly read-only ledger backed by UTC monthly-partitioned PostgreSQL 16 tables (migrations 001–015). It deduplicates events via uuid5, correlates routing archive & ${PRODUCT_LABELS.gateway.en} SpendLog rows across 4 fail-closed cost bases (list_cost, gateway_cost, billed_cost, reserved_cost), seals monthly closes, and exports draft FOCUS 1.4 column-mapping CSVs (exiting 2 on mixed currencies or unclosed invoice credits); the draft has not been formally released.`;
   }
   if (lower.includes('policy lab') || lower.includes('策略实验室') || lower.includes('rsi') || lower.includes('g0') || lower.includes('g6') || lower.includes('门禁') || lower.includes('gate')) {
     return isZh
-      ? `${PRODUCT_LABELS.rsi.zh}采用 Brain → Hands → Feet（${PRODUCT_LABELS.engine.zh}）→ Memory（Mem0 user_id 隔离）→ Gateway（${PRODUCT_LABELS.gateway.zh}）五层解耦架构。只有当 G0（工作区 clean）、G1（${PRODUCT_LABELS.gateway.zh}就绪）、G2（零核心 diff）、G3（Mem0 user_id 隔离）、G4（禁 cmem.ai）、G5（aidc-score/v1 gate=pass）、G6（run_id 幂等）全部通过且显式指定 --allow-write 时，才原子更新 policy/policy.md。当前 24 组配对基准已固化、90 项测试全通，状态为小范围试用 CONDITIONAL GO，千席大规模开放前为 NO-GO。`
-      : `${PRODUCT_LABELS.rsi.en} isolates Brain → Hands → Feet (${PRODUCT_LABELS.engine.en}) → Memory (Mem0 filters.user_id) → Gateway (${PRODUCT_LABELS.gateway.en}). Policy writeback requires all gates G0–G6 passing plus explicit --allow-write. With 24 frozen task pairs and 90 passing tests, status is CONDITIONAL GO for small internal dogfood and NO-GO for thousands of users until calibration, propose(), quotas, and rate limiting land.`;
+      ? `${PRODUCT_LABELS.rsi.zh}采用 Brain → Hands → Feet（${PRODUCT_LABELS.engine.zh}）→ Memory（Mem0 user_id 隔离）→ Gateway（${PRODUCT_LABELS.gateway.zh}）五层解耦架构。只有当 G0（工作区 clean）、G1（${PRODUCT_LABELS.gateway.zh}就绪）、G2（零核心 diff）、G3（Mem0 user_id 隔离）、G4（禁 cmem.ai）、G5（aidc-score/v1 gate=pass）、G6（run_id 幂等）全部通过且显式指定 --allow-write 时，才原子更新 policy/policy.md。24 组配对基准已固化、90 项测试通过；CONDITIONAL GO 是 2026-11-05 对小范围内部试用的结论，标定、propose()、配额和限流等缺口仍未补齐，千席大规模开放前为 NO-GO。`
+      : `${PRODUCT_LABELS.rsi.en} isolates Brain → Hands → Feet (${PRODUCT_LABELS.engine.en}) → Memory (Mem0 filters.user_id) → Gateway (${PRODUCT_LABELS.gateway.en}). Policy writeback requires all gates G0–G6 passing plus explicit --allow-write. With 24 frozen task pairs and 90 passing tests, CONDITIONAL GO was granted for a small internal trial on 2026-11-05; calibration, propose(), quotas, and rate limiting remain open, and status is NO-GO for thousands of users until they land.`;
   }
   if (lower.includes('adaptive memory') || lower.includes('自适应记忆') || lower.includes('memory') || lower.includes('记忆') || lower.includes('checkpoint') || lower.includes('mcp') || lower.includes('检查点')) {
     return isZh
-      ? `${PRODUCT_LABELS.memory.zh}包含两部分：1）claude-mem 15.9.0 + Mem0 OSS（BAAI/bge-small-en-v1.5 + Qdrant）双轨记忆；2）跨端 SessionCheckpoint v1（SQLite 0700/0600 + CAS generation 锁），在 resume 时重新校验 Git commit、blob OID、文件 SHA-256 与切片 SHA-256，陈旧引用剥离事实并退出码 2。其 stdio MCP 适配器（protocol 2025-06-18）默认只读，已完成 Claude Code 2.1.267 ↔ Pi 1.6.0 六轮双向交接与 60+43 项验证。`
-      : `${PRODUCT_LABELS.memory.en} combines dual-track claude-mem 15.9.0 + Mem0 OSS (Qdrant + bge-small) with Git-verified SessionCheckpoint v1 (SQLite CAS generation lock). On resume it re-verifies commit, blob OID, file SHA-256, and slice SHA-256 (exiting 2 on stale refs). Its stdio MCP server (2025-06-18, read-only default) passed 6-round Claude Code ↔ Pi handoffs and 60+43 checks.`;
+      ? `${PRODUCT_LABELS.memory.zh}包含两部分：1）claude-mem 15.9.0 + Mem0 OSS（BAAI/bge-small-en-v1.5 + Qdrant）双轨记忆；2）跨端 SessionCheckpoint v1（SQLite 0700/0600 + CAS generation 锁），在 resume 时重新校验 Git commit、blob OID、文件 SHA-256 与切片 SHA-256，陈旧引用剥离事实并退出码 2。其 stdio MCP 适配器（protocol 2025-06-18）默认只读，六轮双向交接与 60+43 项验证固定在 Claude Code 2.1.267 ↔ Pi 1.6.0。`
+      : `${PRODUCT_LABELS.memory.en} combines dual-track claude-mem 15.9.0 + Mem0 OSS (Qdrant + bge-small) with Git-verified SessionCheckpoint v1 (SQLite CAS generation lock). On resume it re-verifies commit, blob OID, file SHA-256, and slice SHA-256 (exiting 2 on stale refs). Its stdio MCP server (2025-06-18, read-only default) passed 6-round Claude Code 2.1.267 ↔ Pi 1.6.0 handoffs and 60+43 checks.`;
   }
   if (lower.includes('redline') || lower.includes('红线') || lower.includes('4100') || lower.includes('hermes')) {
     return isZh
