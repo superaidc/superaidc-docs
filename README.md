@@ -15,6 +15,22 @@ npm run build    # TypeScript check + production build → dist/index.html (sing
 npm run preview  # Preview the production build
 ```
 
+## 验证 / Verification
+
+需要 Node.js 22.6 或更高版本。
+
+```bash
+npm test         # Content and clipboard regression tests
+npm run build    # TypeScript and production build
+```
+
+可选真实浏览器回归，需要本地预览运行在 `http://127.0.0.1:5173/`：
+
+```bash
+npm install --no-save playwright
+npm run test:browser
+```
+
 ## 技术栈 / Tech Stack
 
 - **Framework**: React 19 + TypeScript 7
@@ -58,6 +74,10 @@ npm run preview  # Preview the production build
 - **aidc-finops** (:8090) — V5 只读成本账本与 FOCUS 1.4 列映射草案导出
 - **aidc-rsi-poc** — G0–G6 门控外环 RSI PoC
 - **session-memory-poc** — 双轨记忆与 V5 跨端检查点
+
+## 变更日志 / Changelog
+
+查看 [CHANGELOG.md](CHANGELOG.md) 获取版本历史。
 
 ## License
 

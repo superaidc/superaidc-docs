@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
+  color-scheme: light;
   --surface-bg: #faf9f6;
   --surface-chrome: #f4f3ef;
   --surface-card: #ffffff;
@@ -12,8 +15,27 @@
   --text-primary: #18181b;
   --text-secondary: #4a4a52;
   --text-muted: #71717a;
-  --link-color: #4f46e5;
-  --link-hover: #3730a3;
+  --accent-primary: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.08);
+  --status-success: #10b981;
+  --status-success-text: #047857;
+  --status-danger: #e11d48;
+  --status-warning: #d97706;
+  --status-info: #0284c7;
+  --shadow-floating: 0 16px 42px rgba(24, 24, 27, 0.09);
+  --shadow-interactive: 0 5px 16px rgba(24, 24, 27, 0.055);
+  --radius-control: 6px;
+  --radius-panel: 10px;
+  --sticky-header-offset: 134px;
+  --section-scroll-offset: 136px;
+  --motion-fast: 140ms;
+  --motion-base: 220ms;
+  --motion-enter: 420ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --link-color: var(--accent-primary);
+  --link-hover: var(--accent-hover);
   --hatch-line: rgba(24, 24, 27, 0.048);
   --highlight-yellow: #fef08a;
   --highlight-yellow-text: #18181b;
@@ -26,6 +48,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --surface-bg: #0c0c0f;
   --surface-chrome: #131317;
   --surface-card: #18181d;
@@ -37,8 +60,18 @@
   --text-primary: #f4f4f5;
   --text-secondary: #b4b4be;
   --text-muted: #7c7c88;
-  --link-color: #818cf8;
-  --link-hover: #a5b4fc;
+  --accent-primary: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-soft: rgba(129, 140, 248, 0.12);
+  --status-success: #34d399;
+  --status-success-text: #34d399;
+  --status-danger: #fb7185;
+  --status-warning: #fbbf24;
+  --status-info: #38bdf8;
+  --shadow-floating: 0 18px 48px rgba(0, 0, 0, 0.34);
+  --shadow-interactive: 0 6px 18px rgba(0, 0, 0, 0.22);
+  --link-color: var(--accent-primary);
+  --link-hover: var(--accent-hover);
   --hatch-line: rgba(255, 255, 255, 0.055);
   --highlight-yellow: rgba(250, 204, 21, 0.28);
   --highlight-yellow-text: #fef08a;
@@ -126,4 +159,277 @@ pre,
 ::-webkit-scrollbar-thumb {
   background: var(--line-strong);
   border-radius: 9999px;
+}
+
+:where(a, button, input, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button:not(:disabled), a:not([aria-disabled='true'])):active {
+    translate: 0 1px;
+  }
+}
+
+.secondary-control:not([aria-pressed='true']):hover {
+  border-color: var(--line-strong);
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+}
+
+@media (pointer: coarse) {
+  :root {
+    --sticky-header-offset: 152px;
+    --section-scroll-offset: 154px;
+  }
+
+  :where(a, button, input, select, textarea, [role='button']) {
+    min-height: 44px;
+  }
+
+  :where(a, button, input, select, textarea, [role='button'])[aria-label] {
+    min-width: 44px;
+  }
+}
+
+.page-enter {
+  animation: page-enter var(--motion-enter) var(--ease-enter) both;
+}
+
+.overlay-enter {
+  animation: overlay-enter var(--motion-base) ease-out both;
+}
+
+.panel-enter {
+  animation: panel-enter var(--motion-base) var(--ease-enter) both;
+}
+
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--motion-base) var(--ease-standard), visibility var(--motion-base);
+}
+
+.accordion-panel.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.accordion-panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Topics capability map: fixed tile geometry, state-only transitions */
+.topics-capability {
+  transition: opacity var(--motion-base) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard);
+}
+
+.topics-capability:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-interactive);
+}
+
+.topics-capability[data-muted='true'] {
+  filter: saturate(0.35);
+}
+
+.topics-capability[aria-pressed='true'] {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 1px var(--accent-primary), var(--shadow-interactive);
+}
+
+/* Live status: subtle expanding ring, paused unless the demo is on screen */
+.live-dot {
+  position: relative;
+  flex: none;
+  background: var(--status-success);
+}
+
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--status-success);
+  opacity: 0.5;
+  transform: scale(1);
+  pointer-events: none;
+  animation: live-pulse 2.4s var(--ease-standard) infinite;
+  animation-play-state: paused;
+}
+
+.topics-demo[data-visible='true'] .live-dot::after {
+  animation-play-state: running;
+}
+
+/* Trace request journey: one staggered playback per scenario
+   (70ms stagger -> last step starts at 210ms and ends at 630ms) */
+.trace-journey {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .trace-journey {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.trace-journey > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  column-gap: 10px;
+  padding: 0 16px 14px 0;
+  animation: trace-step-enter var(--motion-enter) var(--ease-enter) both;
+  animation-delay: calc(var(--trace-index, 0) * 70ms);
+}
+
+.trace-step-dot {
+  /* Stack above the absolutely positioned connector ::after, which otherwise paints over the dot */
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  width: 12px;
+  height: 12px;
+  margin-top: 3px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.trace-step-label {
+  grid-column: 2;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--text-primary);
+}
+
+.trace-step-detail {
+  grid-column: 2;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .trace-step-detail {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* From 640px each step stacks dot / label / detail in one column, so the
+   horizontal connector below only runs through the empty dot row */
+@media (min-width: 640px) {
+  .trace-journey > li {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 15px auto auto;
+  }
+
+  .trace-step-dot {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .trace-step-label {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .trace-step-detail {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+
+/* Connector between steps: vertical on narrow screens, horizontal from 640px */
+.trace-journey > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 16px;
+  bottom: -3px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--line-strong);
+}
+
+@media (min-width: 640px) {
+  .trace-journey > li:not(:last-child)::after {
+    left: 5px;
+    right: 4px;
+    top: 8px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+}
+
+/* Short opacity-only fade for Trace tab and Formatted/Raw switches */
+.trace-panel {
+  animation: trace-panel-in var(--motion-base) var(--ease-standard) both;
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes overlay-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes panel-enter {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes live-pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  70%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes trace-step-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes trace-panel-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+  /* Staggered entrances and pulses become static; content stays fully visible */
+  .topics-capability,
+  .topics-capability:hover {
+    transform: none;
+  }
+  .trace-journey > li,
+  .trace-panel {
+    animation: none;
+  }
+  .live-dot::after {
+    display: none;
+  }
 }

@@ -14,7 +14,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
 
   return (
     <figure className="my-6 overflow-x-auto">
-      <div className="min-w-[660px] rounded-md border border-[var(--line-structure)] bg-[var(--surface-card)]/70 p-3 sm:p-4">
+      <div className="min-w-[660px] rounded-[var(--radius-panel)] border border-[var(--line-structure)] bg-[var(--surface-card)]/70 p-3 sm:p-4">
         <svg
           viewBox="0 0 800 486"
           className="h-auto w-full select-none"
@@ -53,19 +53,19 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             x="24"
             y="30"
             fill="var(--text-primary)"
-            fontSize="13.5"
+            fontSize="14"
             fontWeight="600"
           >
             {isZh
-              ? '同步请求主路径（aidc-engine :4000 → LiteLLM :4100）'
-              : 'Synchronous Ingress & Six-Layer Path (:4000 → :4100)'}
+              ? '同步请求主路径：智能路由 → 模型网关'
+              : 'Synchronous path: Intelligent Routing → Model Gateway'}
           </text>
           <text
             x="776"
             y="30"
             textAnchor="end"
             fill="var(--text-muted)"
-            fontSize="11.5"
+            fontSize="12"
             className="font-mono"
           >
             POST /v1/messages · /v1/chat/completions
@@ -84,19 +84,19 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             />
           </g>
           <text x="38" y="74" fill="var(--text-primary)" fontSize="13" fontWeight="600">
-            {isZh ? '双协议客户端接入' : 'Dual-Protocol Ingress'}
+            {isZh ? '双协议客户端接入' : 'Dual-Protocol API'}
           </text>
-          <text x="38" y="96" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="38" y="96" fill="var(--text-secondary)" fontSize="12">
             Claude Code / Pi
           </text>
-          <text x="38" y="113" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="38" y="113" fill="var(--text-secondary)" fontSize="12">
             OpenCode / SDK
           </text>
           <text
             x="38"
             y="138"
             fill="var(--text-muted)"
-            fontSize="10.5"
+            fontSize="11"
             className="font-mono"
           >
             alias: aidc-auto
@@ -140,29 +140,32 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             x="226"
             y="74"
             fill="var(--highlight-yellow-text)"
-            fontSize="12.5"
+            fontSize="13"
             fontWeight="600"
           >
             {isZh ? 'L1–L3 特征·分类·缓存' : 'L1–L3 Classify & Cache'}
           </text>
-          <text x="224" y="97" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="224" y="97" fill="var(--text-secondary)" fontSize="12">
             {isZh
               ? 'rules_v1 无状态评分 (0–100)'
               : 'Stateless scorer (0–100)'}
           </text>
-          <text x="224" y="115" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="224" y="115" fill="var(--text-secondary)" fontSize="12">
             {isZh
-              ? '<20 fast · 20–84 work · ≥85 plan'
-              : '<20 fast · 20–84 work · ≥85 plan'}
+              ? '<20 fast · 20–84 work'
+              : '<20 fast · 20–84 work'}
+          </text>
+          <text x="224" y="130" fill="var(--text-secondary)" fontSize="12">
+            ≥85 plan
           </text>
           <text
             x="224"
-            y="138"
+            y="150"
             fill="var(--text-muted)"
-            fontSize="10.5"
+            fontSize="11"
             className="font-mono"
           >
-            cold/warm + cache_control
+            cold/warm + cache
           </text>
 
           {/* Arrow 2 -> 3 */}
@@ -191,24 +194,24 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
           <text x="438" y="74" fill="var(--text-primary)" fontSize="13" fontWeight="600">
             {isZh ? 'L4–L5 双车道与证据' : 'L4–L5 Lane & Evidence'}
           </text>
-          <text x="438" y="96" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="438" y="96" fill="var(--text-secondary)" fontSize="12">
             {isZh
               ? 'Fast 直通 · Slow 信号量=2'
               : 'Fast pass · Slow sem=2'}
           </text>
-          <text x="438" y="114" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="438" y="114" fill="var(--text-secondary)" fontSize="12">
             {isZh
               ? '保留 30k+ 提示词前缀缓存'
-              : 'Preserve 30k+ prompt caches'}
+              : 'Preserve 30k+ cache'}
           </text>
           <text
             x="438"
             y="138"
             fill="var(--text-muted)"
-            fontSize="10.5"
+            fontSize="11"
             className="font-mono"
           >
-            Redis / Memory · 89.3% cache
+            Redis/Memory · 89.3%
           </text>
 
           {/* Arrow 3 -> 4 */}
@@ -222,7 +225,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             markerEnd="url(#aidc-arrow)"
           />
 
-          {/* Card 4: LiteLLM Gateway & L6 Escalation */}
+          {/* Card 4: Model Gateway & L6 Escalation */}
           <g filter="url(#aidc-card-shadow)">
             <rect
               x="632"
@@ -235,22 +238,22 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             />
           </g>
           <text x="644" y="74" fill="var(--text-primary)" fontSize="13" fontWeight="600">
-            {isZh ? 'LiteLLM + L6 回程' : 'LiteLLM + L6 Gate'}
+            {isZh ? '模型网关' : 'Model Gateway'}
           </text>
-          <text x="644" y="96" fill="var(--text-secondary)" fontSize="11.5">
-            {isZh ? '仅做 :4100 模型转发' : 'Pure :4100 gateway only'}
+          <text x="644" y="96" fill="var(--text-secondary)" fontSize="12">
+            {isZh ? '仅做模型转发 + L6' : 'Forwarding only + L6'}
           </text>
-          <text x="644" y="114" fill="var(--text-secondary)" fontSize="11.5">
-            {isZh ? '429/5xx/空输出自动升级' : 'fast → work → plan retry'}
+          <text x="644" y="114" fill="var(--text-secondary)" fontSize="12">
+            {isZh ? '429/5xx/空输出升级' : 'fast → work → plan'}
           </text>
           <text
             x="644"
             y="138"
             fill="var(--text-muted)"
-            fontSize="10.5"
+            fontSize="11"
             className="font-mono"
           >
-            archive p4-1 JSONL
+            JSONL archive
           </text>
 
           {/* Connector down to Bypass Container */}
@@ -264,7 +267,7 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
           <rect
             x="412"
             y="168"
-            width={isZh ? 216 : 244}
+            width={isZh ? 250 : 300}
             height="19"
             rx="3"
             fill="var(--surface-card)"
@@ -287,22 +290,22 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             strokeWidth="1.25"
             strokeDasharray="4 4"
           />
-          <text x="40" y="248" fill="var(--text-primary)" fontSize="13.5" fontWeight="600">
+          <text x="40" y="248" fill="var(--text-primary)" fontSize="14" fontWeight="600">
             {isZh
-              ? '解耦旁路生态（严格不进入 aidc-engine 主链路与 LiteLLM 路由表）'
-              : 'Decoupled Bypass Ecosystem (Isolated from Main Path & LiteLLM)'}
+              ? '解耦旁路能力（严格不进入主请求链路与网关路由表）'
+              : 'Decoupled bypass capabilities (never on the main request path)'}
           </text>
           <text
             x="760"
             y="248"
             textAnchor="end"
             fill="var(--text-muted)"
-            fontSize="11.5"
+            fontSize="12"
           >
             {isZh ? 'HARD 架构红线隔离' : 'HARD Architectural Redlines'}
           </text>
 
-          {/* Bypass Card 1: aidc-finops */}
+          {/* Bypass Card 1: Cost Intelligence */}
           <g filter="url(#aidc-card-shadow)">
             <rect
               x="44"
@@ -315,19 +318,19 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             />
           </g>
           <text x="58" y="294" fill="var(--text-primary)" fontSize="13" fontWeight="600">
-            aidc-finops (:8090)
+            {isZh ? '成本智能' : 'Cost Intelligence'}
           </text>
-          <text x="58" y="316" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="58" y="316" fill="var(--text-secondary)" fontSize="12">
             {isZh
               ? 'PG 16 UTC 月分区只读账本'
               : 'PG 16 monthly partitioned ledger'}
           </text>
-          <text x="58" y="334" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="58" y="334" fill="var(--text-secondary)" fontSize="12">
             {isZh
               ? '4 类 fail-closed 成本口径'
-              : '4 fail-closed cost bases (CNY/USD)'}
+              : '4 fail-closed cost bases'}
           </text>
-          <text x="58" y="352" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="58" y="352" fill="var(--text-secondary)" fontSize="12">
             {isZh
               ? '月结锁账与 FOCUS 1.4 导出'
               : 'Monthly close & FOCUS 1.4 CSV'}
@@ -336,13 +339,13 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             x="58"
             y="375"
             fill="var(--text-muted)"
-            fontSize="10.5"
+            fontSize="11"
             className="font-mono"
           >
-            uuid5 dedup · mig 001–015
+            uuid5 dedup · fail-closed
           </text>
 
-          {/* Bypass Card 2: session-memory-poc */}
+          {/* Bypass Card 2: Adaptive Memory */}
           <g filter="url(#aidc-card-shadow)">
             <rect
               x="292"
@@ -355,34 +358,34 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             />
           </g>
           <text x="306" y="294" fill="var(--text-primary)" fontSize="13" fontWeight="600">
-            session-memory-poc
+            {isZh ? '自适应记忆' : 'Adaptive Memory'}
           </text>
-          <text x="306" y="316" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="306" y="316" fill="var(--text-secondary)" fontSize="12">
             {isZh
-              ? '双轨：claude-mem (:37701) + Mem0'
+              ? '双轨：claude-mem + Mem0'
               : 'Dual-track: claude-mem + Mem0'}
           </text>
-          <text x="306" y="334" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="306" y="334" fill="var(--text-secondary)" fontSize="12">
             {isZh
-              ? 'V5 跨端 SessionCheckpoint v1'
-              : 'V5 Git-verified SessionCheckpoint'}
+              ? '跨端 SessionCheckpoint v1'
+              : 'Git-verified SessionCheckpoint v1'}
           </text>
-          <text x="306" y="352" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="306" y="352" fill="var(--text-secondary)" fontSize="12">
             {isZh
               ? 'Claude Code ↔ Pi 六轮双向交接'
-              : 'Claude Code ↔ Pi 6-round handoff'}
+              : 'Claude Code ↔ Pi handoff'}
           </text>
           <text
             x="306"
             y="375"
             fill="var(--text-muted)"
-            fontSize="10.5"
+            fontSize="11"
             className="font-mono"
           >
             stdio MCP 2025-06-18 (ro)
           </text>
 
-          {/* Bypass Card 3: aidc-rsi-poc (Yellow highlight!) */}
+          {/* Bypass Card 3: Policy Lab (Yellow highlight!) */}
           <g filter="url(#aidc-card-shadow)">
             <rect
               x="540"
@@ -406,22 +409,22 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             x="556"
             y="293"
             fill="var(--highlight-yellow-text)"
-            fontSize="12.5"
+            fontSize="13"
             fontWeight="600"
           >
-            {isZh ? 'aidc-rsi-poc (G0–G6 外环)' : 'aidc-rsi-poc (G0–G6 Loop)'}
+            {isZh ? '策略实验室 (G0–G6 外环)' : 'Policy Lab (G0–G6 Loop)'}
           </text>
-          <text x="554" y="316" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="554" y="316" fill="var(--text-secondary)" fontSize="12">
             {isZh
               ? 'Brain → Hands → Feet → Memory'
               : 'Brain → Hands → Feet → Memory'}
           </text>
-          <text x="554" y="334" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="554" y="334" fill="var(--text-secondary)" fontSize="12">
             {isZh
               ? 'G0–G6 全通过 + --allow-write 落盘'
               : 'Fail-closed G0–G6 + atomic write'}
           </text>
-          <text x="554" y="352" fill="var(--text-secondary)" fontSize="11.5">
+          <text x="554" y="352" fill="var(--text-secondary)" fontSize="12">
             {isZh
               ? '24 组固化任务配对基准测试'
               : '24 frozen paired evaluation tasks'}
@@ -430,10 +433,10 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             x="554"
             y="375"
             fill="var(--text-muted)"
-            fontSize="10.5"
+            fontSize="11"
             className="font-mono"
           >
-            status: CONDITIONAL GO (dogfood)
+            status: CONDITIONAL GO
           </text>
 
           {/* Arrows inside bypass container */}
@@ -466,9 +469,9 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             markerEnd="url(#aidc-arrow)"
           />
           <rect
-            x="232"
+            x="210"
             y="421"
-            width="336"
+            width="380"
             height="20"
             rx="3"
             fill="var(--surface-card)"
@@ -481,8 +484,8 @@ export const ArchitectureSvg: React.FC<ArchitectureSvgProps> = ({ lang }) => {
             fontSize="11"
           >
             {isZh
-              ? '所有旁路模型调用仅走 LiteLLM :4100 · 严禁触碰 Hermes memory'
-              : 'All bypass LLM calls route only via :4100 · Hermes memory read-only'}
+              ? '所有旁路模型调用仅走模型网关 · 严禁触碰本地记忆'
+              : 'Bypass model calls go via Model Gateway · local memory read-only'}
           </text>
         </svg>
       </div>
