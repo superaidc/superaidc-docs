@@ -43,6 +43,10 @@ try {
   const normalTrack = track(page, 'normal');
   await page.goto(baseUrl, { waitUntil: 'networkidle' });
 
+  assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'BODY', 'initial load must not move focus to the H1');
+  assert.equal(await page.evaluate(() => document.querySelector('main h1')?.matches(':focus-visible')), false, 'H1 must not render a focus ring on load');
+  checks.push('initial load keeps focus on body with no heading focus ring');
+
   const copyPageButton = page.getByRole('button', { name: '复制页面', exact: true });
   await copyPageButton.click();
   await page.getByRole('status').filter({ hasText: '已复制' }).first().waitFor();
@@ -275,6 +279,22 @@ try {
   assert.equal(await drawerPage.getByRole('dialog').count(), 0);
   checks.push('drawer crossing the desktop breakpoint releases scroll lock');
   await drawerContext.close();
+
+  const darkContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const darkPage = await darkContext.newPage();
+  const darkTrack = track(darkPage, 'dark');
+  await darkPage.goto(baseUrl, { waitUntil: 'networkidle' });
+  await darkPage.getByRole('button', { name: 'Dark mode', exact: true }).click();
+  await darkPage.waitForFunction(() => document.documentElement.classList.contains('dark'));
+  const tileLightness = await darkPage.evaluate(() => [...document.querySelectorAll('.topics-capability')].map((tile) => {
+    const match = getComputedStyle(tile).backgroundColor.match(/ok(?:lab|lch)\(\s*([\d.]+)/);
+    return match ? Number(match[1]) : null;
+  }));
+  assert.ok(tileLightness.length >= 5, 'all capability tiles render in dark mode');
+  assert.ok(tileLightness.every((lightness) => lightness !== null && lightness < 0.5), `class-based dark mode must drive dark tile tints, got ${JSON.stringify(tileLightness)}`);
+  assertClean(darkTrack);
+  await darkContext.close();
+  checks.push('class-based dark mode renders readable dark capability tiles');
 
   console.log(JSON.stringify({ status: 'PASS', checks }, null, 2));
 } finally {
