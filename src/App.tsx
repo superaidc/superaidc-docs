@@ -120,9 +120,10 @@ export const App: React.FC = () => {
   }, [activePage]);
 
   useEffect(() => {
-    const isFirstPage = previousPageRef.current === null;
+    const previousPage = previousPageRef.current;
     previousPageRef.current = activePage;
-    if (isFirstPage) return;
+    // StrictMode double-invokes effects in dev; only focus on a real page change.
+    if (previousPage === null || previousPage === activePage) return;
     const timer = window.setTimeout(() => {
       const heading = document.querySelector<HTMLElement>('main h1');
       if (!heading) return;
